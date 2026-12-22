@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Business settings')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('settings')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Business settings')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Business settings</h1>
+                    <p class="hh-page-sub">Manage organization profile and financial year configuration</p>
+                </div>
+            </div>
+            <div class="hh-card" style="max-width:720px;">
+                <form th:action="@{/settings}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Business name</label>
+                            <input class="form-control" name="name" th:value="${business.name}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Registration number</label>
+                            <input class="form-control" name="registrationNo" th:value="${business.registrationNo}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Village</label>
+                            <input class="form-control" name="village" th:value="${business.village}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">District</label>
+                            <input class="form-control" name="district" th:value="${business.district}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            <input class="form-control" name="state" th:value="${business.state}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact phone</label>
+                            <input class="form-control" name="contactPhone" th:value="${business.contactPhone}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Financial year start month</label>
+                            <select class="form-select" name="financialYearStartMonth">
+                                <option value="4" th:selected="${business.financialYearStartMonth == 4}">April (India FY)</option>
+                                <option value="1" th:selected="${business.financialYearStartMonth == 1}">January</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-3 rounded" style="background:var(--hh-raised);border:1px solid var(--hh-line);">
+                        <div class="small text-secondary">Fuel inventory valuation policy: <strong class="mono">WEIGHTED_AVERAGE</strong> (purchases update stock; consumptions recognize Diesel expense once).</div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-hh-primary">Save settings</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

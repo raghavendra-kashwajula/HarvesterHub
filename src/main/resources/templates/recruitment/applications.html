@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Job applications')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('manage-jobs')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Review candidates')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title" th:text="${job.title}">Job</h1>
+                    <p class="hh-page-sub">Candidates belonging strictly to your business listing</p>
+                </div>
+                <a class="btn-hh-secondary" th:href="@{/recruitment/manage}">Back to listings</a>
+            </div>
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">No applications received yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(applications)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Applicant</th><th>Contact</th><th>Exp / License</th><th>Status</th><th>Update</th></tr></thead>
+                        <tbody>
+                            <tr th:each="a : ${applications}">
+                                <td>
+                                    <div class="fw-medium" th:text="${a.fullName}">Name</div>
+                                    <div class="small text-secondary" th:text="${a.coverNote}">note</div>
+                                </td>
+                                <td class="small mono" th:text="${a.phone}">phone</td>
+                                <td class="small" th:text="${(a.experienceYears ?: 0) + ' yrs · ' + (a.licenseNumber ?: '-')}">exp</td>
+                                <td><span class="hh-status" th:text="${a.status}">SUBMITTED</span></td>
+                                <td>
+                                    <form th:action="@{/recruitment/manage/applications/{appId}/status(appId=${a.id})}" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="jobId" th:value="${job.id}">
+                                        <select class="form-select form-select-sm" name="status" style="width:140px;">
+                                            <option th:each="s : ${appStatuses}" th:value="${s}" th:text="${s}" th:selected="${s == a.status}"></option>
+                                        </select>
+                                        <button type="submit" class="btn-hh-secondary btn-hh-sm">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

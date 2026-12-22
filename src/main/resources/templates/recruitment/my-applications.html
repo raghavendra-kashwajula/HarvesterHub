@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My applications')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('my-apps')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('My applications')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h1 class="hh-page-title mb-3">My applications</h1>
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">You have not applied to any job listings yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(applications)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Job</th><th>Business</th><th>Applied</th><th>Status</th><th></th></tr></thead>
+                        <tbody>
+                            <tr th:each="a : ${applications}">
+                                <td class="fw-medium" th:text="${a.jobListing.title}">Title</td>
+                                <td class="small text-secondary" th:text="${a.jobListing.business.name}">Biz</td>
+                                <td class="mono small" th:text="${a.createdAt}">Date</td>
+                                <td><span class="hh-status" th:text="${a.status}">SUBMITTED</span></td>
+                                <td class="text-end">
+                                    <form th:if="${a.status.name() == 'SUBMITTED' or a.status.name() == 'UNDER_REVIEW'}" th:action="@{/recruitment/applications/{id}/withdraw(id=${a.id})}" method="post">
+                                        <button type="submit" class="btn-hh-danger">Withdraw</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

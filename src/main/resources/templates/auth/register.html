@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body>
+<div class="hh-auth-wrap">
+    <div class="hh-auth-card">
+        <a class="hh-brand px-0 mb-2" th:href="@{/}">
+            <span class="hh-brand-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg>
+            </span>
+            <span>HarvesterHUb</span>
+        </a>
+
+        <h1 class="h4 mb-1" style="font-weight:500;">Create account</h1>
+        <p class="small text-secondary mb-4">Register as an owner, partner, or driver. Administrator accounts cannot be self-registered.</p>
+
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="role">Account type</label>
+                <select class="form-select" id="role" name="role" onchange="document.getElementById('bizWrap').style.display = this.value === 'OWNER' ? 'block' : 'none';">
+                    <option value="OWNER" th:selected="${intent == 'OWNER'}">Owner</option>
+                    <option value="PARTNER" th:selected="${intent == 'PARTNER'}">Business partner</option>
+                    <option value="DRIVER" th:selected="${intent == 'DRIVER'}">Driver</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="fullName">Full name</label>
+                <input class="form-control" id="fullName" name="fullName" type="text" required>
+            </div>
+            <div class="mb-3" id="bizWrap" th:style="${intent == 'OWNER'} ? 'display:block' : 'display:none'">
+                <label class="form-label" for="businessName">Business name</label>
+                <input class="form-control" id="businessName" name="businessName" type="text" placeholder="Example: Lakshmi Harvester Services">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="phone">Phone</label>
+                <input class="form-control" id="phone" name="phone" type="tel">
+            </div>
+            <div class="row g-2 mb-4">
+                <div class="col-6">
+                    <label class="form-label" for="password">Password</label>
+                    <input class="form-control" id="password" name="password" type="password" minlength="8" required>
+                </div>
+                <div class="col-6">
+                    <label class="form-label" for="confirmPassword">Confirm</label>
+                    <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" minlength="8" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-hh-accent w-100 justify-content-center">Create account</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top text-center small">
+            Already registered? <a th:href="@{/login}">Sign in</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${job.title})}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="container py-5" style="max-width:760px;">
+    <a class="small text-secondary d-inline-block mb-3" th:href="@{/recruitment}">Back to open jobs</a>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="hh-card mb-4">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="hh-ledger-tag" th:text="${job.employmentType}">SEASONAL</span>
+            <span class="hh-status hh-status-pos" th:text="${job.status}">OPEN</span>
+        </div>
+        <h1 class="hh-page-title mb-1" th:text="${job.title}">Title</h1>
+        <p class="small text-secondary mb-3" th:text="${job.business.name + ' · ' + job.location}"></p>
+        <div class="row g-3 py-3 border-top border-bottom mb-3 small">
+            <div class="col-md-4"><span class="text-muted d-block">Wage range</span><span th:text="${job.wageRange ?: 'Negotiable'}">-</span></div>
+            <div class="col-md-4"><span class="text-muted d-block">Experience</span><span th:text="${job.experienceReq ?: 'Any'}">-</span></div>
+            <div class="col-md-4"><span class="text-muted d-block">License</span><span th:text="${job.licenseReq ?: 'Valid HMV/Tractor'}">-</span></div>
+        </div>
+        <p class="mb-0" th:text="${job.description}">Desc</p>
+    </div>
+
+    <div class="hh-card" sec:authorize="isAuthenticated()" th:if="${job.status.name() == 'OPEN'}">
+        <h2 class="hh-card-title mb-3">Submit application</h2>
+        <form th:action="@{/recruitment/{id}/apply(id=${job.id})}" method="post">
+            <div class="row g-2">
+                <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="fullName" th:value="${currentUserName}" required></div>
+                <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
+                <div class="col-md-6"><label class="form-label">Experience (years)</label><input class="form-control mono" type="number" min="0" name="experienceYears"></div>
+                <div class="col-md-6"><label class="form-label">License number</label><input class="form-control" name="licenseNumber"></div>
+                <div class="col-12"><label class="form-label">Note</label><textarea class="form-control" rows="3" name="coverNote"></textarea></div>
+            </div>
+            <button type="submit" class="btn-hh-accent mt-3">Submit application</button>
+        </form>
+    </div>
+    <div class="hh-card text-center" sec:authorize="isAnonymous()">
+        <p class="small text-secondary mb-3">Sign in or create a driver account to apply for this position.</p>
+        <a class="btn-hh-primary" th:href="@{/login(intent='driver',next='/recruitment/' + ${job.id})}">Sign in to apply</a>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

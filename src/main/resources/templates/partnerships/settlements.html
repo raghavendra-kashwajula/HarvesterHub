@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Settlements')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('settlements')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Partner settlements')}"></header>
+        <main class="hh-content hh-enter">
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Partner settlement statements</h1>
+                    <p class="hh-page-sub">Sign convention: positive (+) means the business owes the partner; negative (−) means the partner owes the business</p>
+                </div>
+            </div>
+
+            <div th:if="${#maps.isEmpty(statementsByPartnership)}" class="hh-card hh-empty">No partnerships with settlement data yet.</div>
+
+            <div th:each="entry : ${statementsByPartnership}" class="hh-card-flush mb-4">
+                <div class="hh-card-head">
+                    <div>
+                        <h2 class="hh-card-title" th:text="${entry.key.name}">Partnership</h2>
+                        <div class="hh-card-meta" th:text="'Agreement v' + ${entry.key.currentVersionNo}">v1</div>
+                    </div>
+                    <a class="small text-secondary" th:href="@{/partnerships/{id}(id=${entry.key.id})}">Manage</a>
+                </div>
+                <div class="hh-table-wrap">
+                    <table class="hh-table">
+                        <thead>
+                            <tr><th>Partner</th><th class="num-right">Opening</th><th class="num-right">Contrib.</th><th class="num-right">Paid personally</th><th class="num-right">Expense alloc</th><th class="num-right">Profit alloc</th><th class="num-right">Reimb./Dist.</th><th class="num-right">Closing</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="st : ${entry.value}">
+                                <td th:text="${st.member().getUser().getFullName()}">P</td>
+                                <td class="num-right" th:text="${@money.format(st.openingBalance())}">0</td>
+                                <td class="num-right" th:text="${@money.format(st.contributions())}">0</td>
+                                <td class="num-right" th:text="${@money.format(st.personalPayments())}">0</td>
+                                <td class="num-right" th:text="${@money.format(st.expenseAllocations())}">0</td>
+                                <td class="num-right" th:text="${@money.format(st.profitAllocations())}">0</td>
+                                <td class="num-right" th:text="${@money.format(st.reimbursementsPaid().add(st.distributionsPaid()))}">0</td>
+                                <td class="num-right fw-medium" th:classappend="${st.closingBalance().signum() > 0} ? 'text-success' : (${st.closingBalance().signum() < 0} ? 'text-danger' : '')" th:text="${@money.format(st.closingBalance())}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

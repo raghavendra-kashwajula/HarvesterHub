@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Wage ledger')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('wages')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Wage ledger')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Wage ledger</h1>
+                    <p class="hh-page-sub">Wages earned are accrued separately from cash payments</p>
+                </div>
+                <div class="hh-stat py-2 px-3">
+                    <div class="hh-stat-label mb-0">Outstanding wages</div>
+                    <div class="hh-stat-value" style="font-size:20px;color:var(--hh-accent-ink);" th:text="${@money.format(totalOutstanding)}">₹0.00</div>
+                </div>
+            </div>
+
+            <div class="hh-card mb-4">
+                <h2 class="hh-card-title mb-3">Record wage obligation (unpaid)</h2>
+                <form th:action="@{/wages/new}" method="post">
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <label class="form-label">Employee</label>
+                            <select class="form-select" name="employeeId" required>
+                                <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.fullName + ' (' + e.roleType + ')'}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-2"><label class="form-label">Work date</label><input class="form-control" type="date" name="workDate" th:value="${today}" required></div>
+                        <div class="col-md-2"><label class="form-label">Wage earned (₹)</label><input class="form-control mono" type="number" step="0.01" min="0" name="wageEarned" required></div>
+                        <div class="col-md-2"><label class="form-label">Adjustment (₹)</label><input class="form-control mono" type="number" step="0.01" name="adjustments" value="0"></div>
+                        <div class="col-md-3">
+                            <label class="form-label">Machine</label>
+                            <select class="form-select" name="machineId">
+                                <option value="">General</option>
+                                <option th:each="m : ${machines}" th:value="${m.id}" th:text="${m.machineName}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-9"><label class="form-label">Notes</label><input class="form-control" name="notes"></div>
+                        <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn-hh-primary w-100 justify-content-center">Accrue wage</button></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="hh-card-flush">
+                <div class="hh-card-head"><h2 class="hh-card-title">Wage entries</h2></div>
+                <div th:if="${#lists.isEmpty(wages)}" class="hh-empty">No wage entries recorded yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(wages)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Date</th><th>Employee</th><th>Role</th><th class="num-right">Payable</th><th class="num-right">Paid</th><th class="num-right">Due</th><th>Status</th><th>Pay</th></tr></thead>
+                        <tbody>
+                            <tr th:each="w : ${wages}">
+                                <td class="mono small" th:text="${w.workDate}">d</td>
+                                <td th:text="${w.employee.fullName}">e</td>
+                                <td><span class="hh-ledger-tag" th:text="${w.employee.roleType}">D</span></td>
+                                <td class="num-right" th:text="${@money.format(w.totalPayable)}">0</td>
+                                <td class="num-right" th:text="${@money.format(w.amountPaid)}">0</td>
+                                <td class="num-right fw-medium" th:text="${@money.format(w.outstandingBalance)}">0</td>
+                                <td><span class="hh-status" th:classappend="${w.status.name() == 'PAID'} ? 'hh-status-pos' : 'hh-status-warn'" th:text="${w.status}">CONFIRMED</span></td>
+                                <td>
+                                    <form th:if="${w.status.name() != 'PAID' and w.status.name() != 'CANCELLED'}" th:action="@{/wages/{id}/pay(id=${w.id})}" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="paymentDate" th:value="${today}">
+                                        <input class="form-control form-control-sm mono" type="number" step="0.01" min="0.01" th:max="${w.outstandingBalance}" name="amount" style="width:96px;" required placeholder="₹">
+                                        <button type="submit" class="btn-hh-accent btn-hh-sm">Pay</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

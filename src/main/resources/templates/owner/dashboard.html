@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Owner overview')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('owner-dashboard')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar(${business.name})}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title" th:text="${periodLabel}">December 2026</h1>
+                    <p class="hh-page-sub">Operating profit, cash flow, and partner balances shown separately</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn-hh-secondary" th:href="@{/work}">Record work</a>
+                    <a class="btn-hh-accent" th:href="@{/finance}">Record expense</a>
+                </div>
+            </div>
+
+            <!-- Row 1: Operations Ledger Summary (Accrual) -->
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/reports(preset='today')}">
+                        <div class="hh-stat-label"><span>Today's income</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(todaySummary.incomeEarned())}">₹0.00</div>
+                        <div class="hh-stat-note" th:text="'Monthly: ' + ${@money.format(monthSummary.incomeEarned())}">Monthly</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/finance}">
+                        <div class="hh-stat-label"><span>Operating expenses</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.operatingExpenses())}">₹0.00</div>
+                        <div class="hh-stat-note" th:text="'To date · This month: ' + ${@money.format(monthSummary.operatingExpenses())}">To date</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat hh-stat-accent" th:href="@{/reports(preset='fy')}">
+                        <div class="hh-stat-label"><span>Operating profit</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.operatingProfit())}">₹0.00</div>
+                        <div class="hh-stat-note" th:text="'Earned to date: ' + ${@money.format(allTimeSummary.incomeEarned())}">Earned</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/machines}">
+                        <div class="hh-stat-label"><span>Machines</span><span class="hh-ledger-tag">FLEET</span></div>
+                        <div class="hh-stat-value" th:text="${totalMachines}">0</div>
+                        <div class="hh-stat-note" th:text="${activeMachines} + ' active · ' + ${availableMachines} + ' available · ' + ${workingMachines} + ' working'">Status</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Row 2: Cash Flow & Balances (kept distinct from profit) -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat hh-stat-pos" th:href="@{/finance}">
+                        <div class="hh-stat-label"><span>Cash received</span><span class="hh-ledger-tag">CASH</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.cashInflow())}">₹0.00</div>
+                        <div class="hh-stat-note" th:text="'Net cash flow: ' + ${@money.format(allTimeSummary.netCashFlow())}">Net</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/finance}">
+                        <div class="hh-stat-label"><span>Cash paid</span><span class="hh-ledger-tag">CASH</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.cashOutflow())}">₹0.00</div>
+                        <div class="hh-stat-note">Expenses, fuel purchases, wages</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/farmers}">
+                        <div class="hh-stat-label"><span>Receivables</span><span class="hh-ledger-tag">DUE</span></div>
+                        <div class="hh-stat-value" th:text="${@money.format(outstandingReceivables)}">₹0.00</div>
+                        <div class="hh-stat-note" th:text="'Unpaid wages: ' + ${@money.format(outstandingWages)}">Wages</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <a class="hh-stat" th:href="@{/fuel}">
+                        <div class="hh-stat-label"><span>Diesel stock</span><span class="hh-ledger-tag">INV</span></div>
+                        <div class="hh-stat-value" th:text="${@money.formatLitres(fuelStock.balanceLitres())}">0.00 L</div>
+                        <div class="hh-stat-note" th:text="'Value: ' + ${@money.format(fuelStock.balanceValue())} + ' · Approvals: ' + ${pendingApprovals}">Value</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Row: Wide Trend Chart + Partner Settlement Balances -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-8">
+                    <div class="hh-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <h2 class="hh-card-title">Six-month income and expenses</h2>
+                                <div class="hh-card-meta">Operations ledger (accrual basis, INR)</div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 small text-secondary">
+                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:var(--hh-accent);display:inline-block;"></span>Income</span>
+                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:#d4d4d0;display:inline-block;"></span>Expenses</span>
+                            </div>
+                        </div>
+
+                        <div class="hh-chart-grid">
+                            <div class="hh-chart-col" th:each="pt : ${trend}">
+                                <div class="hh-bar-pair">
+                                    <div class="hh-bar hh-bar-income"
+                                         th:title="'Income: ' + ${@money.format(pt.income())}"
+                                         th:style="'height:' + ${pt.income().multiply(T(java.math.BigDecimal).TEN).divide(maxTrendVal, 0, T(java.math.RoundingMode).HALF_UP)} + '%'"></div>
+                                    <div class="hh-bar hh-bar-expense"
+                                         th:title="'Expenses: ' + ${@money.format(pt.expenses())}"
+                                         th:style="'height:' + ${pt.expenses().multiply(T(java.math.BigDecimal).TEN).divide(maxTrendVal, 0, T(java.math.RoundingMode).HALF_UP)} + '%'"></div>
+                                </div>
+                                <div class="hh-chart-label" th:text="${pt.label()}">Month</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="hh-card-flush h-100">
+                        <div class="hh-card-head">
+                            <div>
+                                <h2 class="hh-card-title">Partner balances</h2>
+                                <div class="hh-card-meta">+ business owes partner</div>
+                            </div>
+                            <a class="small text-secondary" th:href="@{/settlements}">Statements</a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(partnerBalances)}" class="hh-empty">
+                            <div class="hh-empty-title">No active partnerships</div>
+                            Create a partnership to track shared allocations and settlements.
+                        </div>
+                        <div class="hh-table-wrap" th:unless="${#lists.isEmpty(partnerBalances)}">
+                            <table class="hh-table">
+                                <thead>
+                                    <tr>
+                                        <th>Partner</th>
+                                        <th class="num-right">Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="st : ${partnerBalances}">
+                                        <td>
+                                            <div th:text="${st.member().getUser().getFullName()}">Partner</div>
+                                            <div class="small text-muted" th:text="${st.member().getPartnership().getName()}">P</div>
+                                        </td>
+                                        <td class="num-right"
+                                            th:classappend="${st.closingBalance().signum() > 0} ? 'text-success' : (${st.closingBalance().signum() < 0} ? 'text-danger' : '')"
+                                            th:text="${@money.format(st.closingBalance())}">₹0.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="p-3 border-top d-flex justify-content-between align-items-center small">
+                            <span class="text-secondary">Pending approvals: <strong class="mono" th:text="${pendingApprovals}">0</strong></span>
+                            <a th:href="@{/approvals}">Open inbox</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Machine Utilization & Profitability + Recent Work -->
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <div class="hh-card-flush h-100">
+                        <div class="hh-card-head">
+                            <h2 class="hh-card-title">Machine profitability</h2>
+                            <a class="small text-secondary" th:href="@{/machines}">All machines</a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(machineProfitRows)}" class="hh-empty">
+                            <div class="hh-empty-title">No machines registered</div>
+                            <a class="btn-hh-secondary btn-hh-sm mt-2" th:href="@{/machines/new}">Register harvester</a>
+                        </div>
+                        <div class="hh-table-wrap" th:unless="${#lists.isEmpty(machineProfitRows)}">
+                            <table class="hh-table">
+                                <thead>
+                                    <tr>
+                                        <th>Machine</th>
+                                        <th class="num-right">Jobs</th>
+                                        <th class="num-right">Profit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="row : ${machineProfitRows}">
+                                        <td>
+                                            <a th:href="@{/machines/{id}(id=${row.machine().getId()})}" th:text="${row.machine().getMachineName()}">M</a>
+                                            <div class="small text-muted mono" th:text="${row.machine().getRegistrationNumber()}">REG</div>
+                                        </td>
+                                        <td class="num-right" th:text="${row.workCount()}">0</td>
+                                        <td class="num-right" th:text="${@money.format(row.operatingProfit())}">₹0.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="hh-card-flush h-100">
+                        <div class="hh-card-head">
+                            <h2 class="hh-card-title">Recent work entries</h2>
+                            <a class="small text-secondary" th:href="@{/work}">View all</a>
+                        </div>
+                        <div th:if="${#lists.isEmpty(recentWorks)}" class="hh-empty">
+                            <div class="hh-empty-title">No field work recorded</div>
+                            Record completed acreage to generate receivables and track profit.
+                        </div>
+                        <div class="hh-table-wrap" th:unless="${#lists.isEmpty(recentWorks)}">
+                            <table class="hh-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Farmer</th>
+                                        <th>Work</th>
+                                        <th class="num-right">Charge</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="w : ${recentWorks}">
+                                        <td class="mono small" th:text="${w.workDate}">Date</td>
+                                        <td th:text="${w.farmer.name}">Farmer</td>
+                                        <td th:text="${w.cropOrWorkType}">Crop</td>
+                                        <td class="num-right" th:text="${@money.format(w.calculatedCharge)}">₹0.00</td>
+                                        <td>
+                                            <span class="hh-status"
+                                                  th:classappend="${w.paymentStatus.name() == 'PAID'} ? 'hh-status-pos' : (${w.paymentStatus.name() == 'PARTIAL'} ? 'hh-status-warn' : 'hh-status-neg')"
+                                                  th:text="${w.paymentStatus}">UNPAID</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

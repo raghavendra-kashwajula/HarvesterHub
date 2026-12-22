@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Machines')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('machines')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Machines')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Combine harvesters</h1>
+                    <p class="hh-page-sub">Manage fleet status, driver assignments, and partnership links</p>
+                </div>
+                <a class="btn-hh-accent" th:href="@{/machines/new}">Register machine</a>
+            </div>
+
+            <form method="get" th:action="@{/machines}" class="hh-card mb-3 d-flex flex-wrap gap-2 align-items-end">
+                <div class="flex-grow-1" style="min-width:200px;">
+                    <label class="form-label">Search</label>
+                    <input class="form-control" name="q" th:value="${q}" placeholder="Name, registration, make">
+                </div>
+                <div style="min-width:160px;">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="">All statuses</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == selectedStatus}"></option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-hh-secondary">Filter</button>
+                <a class="btn-hh-secondary" th:href="@{/machines}">Reset</a>
+            </form>
+
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(machines)}" class="hh-empty">
+                    <div class="hh-empty-title">No machines found</div>
+                    Register your first combine harvester to start logging daily work.
+                </div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(machines)}">
+                    <table class="hh-table">
+                        <thead>
+                            <tr><th>Machine</th><th>Registration</th><th>Make / Model</th><th>Driver</th><th>Partnership</th><th>Status</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="m : ${machines}">
+                                <td><a class="fw-medium" th:href="@{/machines/{id}(id=${m.id})}" th:text="${m.machineName}">M</a></td>
+                                <td class="mono" th:text="${m.registrationNumber}">REG</td>
+                                <td class="small text-secondary" th:text="${(m.make ?: '') + ' ' + (m.model ?: '')}">Model</td>
+                                <td class="small" th:text="${m.assignedDriver != null ? m.assignedDriver.fullName : 'Unassigned'}">Driver</td>
+                                <td class="small" th:text="${m.partnership != null ? m.partnership.name : 'Sole owned'}">P</td>
+                                <td>
+                                    <span class="hh-status"
+                                          th:classappend="${m.currentStatus.name() == 'AVAILABLE'} ? 'hh-status-pos' : (${m.currentStatus.name() == 'WORKING'} ? 'hh-status-accent' : (${m.currentStatus.name() == 'MAINTENANCE'} ? 'hh-status-warn' : ''))"
+                                          th:text="${m.currentStatus}">AVAILABLE</span>
+                                </td>
+                                <td class="text-end">
+                                    <a class="btn-hh-secondary btn-hh-sm" th:href="@{/machines/{id}/edit(id=${m.id})}">Edit</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

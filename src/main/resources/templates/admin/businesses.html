@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Businesses')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('admin-businesses')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Businesses')}"></header>
+        <main class="hh-content hh-enter">
+            <h1 class="hh-page-title mb-3">Businesses</h1>
+            <div class="hh-card-flush">
+                <div class="hh-table-wrap">
+                    <table class="hh-table">
+                        <thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Location</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr th:each="b : ${businesses}">
+                                <td class="mono" th:text="${b.id}">1</td>
+                                <td th:text="${b.name}">Name</td>
+                                <td th:text="${b.owner.fullName}">Owner</td>
+                                <td th:text="${(b.village ?: '-') + ', ' + (b.state ?: '-')}">Loc</td>
+                                <td><span class="hh-status hh-status-pos" th:text="${b.status}">ACTIVE</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

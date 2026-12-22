@@ -1,0 +1,38 @@
+# Maven build output
+/target/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+*.local.properties
+secrets.properties
+
+# Logs and local data dumps
+/logs/
+*.log
+*.sql.gz
+*.dump
+*.bak
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# Local project archives
+*.zip
+
+# Local configuration and credentials
+src/main/resources/application.properties
+.env

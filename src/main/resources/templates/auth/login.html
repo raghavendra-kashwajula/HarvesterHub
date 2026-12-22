@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body>
+<div class="hh-auth-wrap">
+    <div class="hh-auth-card">
+        <a class="hh-brand px-0 mb-2" th:href="@{/}">
+            <span class="hh-brand-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg>
+            </span>
+            <span>HarvesterHUb</span>
+        </a>
+
+        <h1 class="h4 mb-1" style="font-weight:500;">Sign in</h1>
+        <p class="small text-secondary mb-4" th:text="${intent != null and !intent.isEmpty()} ? 'Intended workspace: ' + ${intent} + ' (verified by server)' : 'Enter your account credentials'"></p>
+
+        <div th:if="${param.error}" class="hh-alert hh-alert-error">Invalid email or password.</div>
+        <div th:if="${param.logout}" class="hh-alert hh-alert-success">You have signed out.</div>
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <input type="hidden" name="intent" th:value="${intent}">
+            <input type="hidden" name="next" th:value="${next}">
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" required autofocus autocomplete="username">
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-hh-accent w-100 justify-content-center">Sign in</button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-between small">
+            <a class="text-secondary" th:href="@{/role-select}">Change workspace</a>
+            <a th:href="@{/register(intent=${intent != null and !intent.isEmpty() ? intent : 'OWNER'})}">Create account</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

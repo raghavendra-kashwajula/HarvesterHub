@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('profile')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Profile')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Profile</h1>
+                    <p class="hh-page-sub" th:text="${user.email}"></p>
+                </div>
+            </div>
+
+            <div class="hh-card" style="max-width:720px;">
+                <form th:action="@{/profile}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full name</label>
+                            <input class="form-control" name="fullName" th:value="${user.fullName}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input class="form-control" name="phone" th:value="${user.phone}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input class="form-control" name="address" th:value="${profile.address}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Village</label>
+                            <input class="form-control" name="village" th:value="${profile.village}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">District</label>
+                            <input class="form-control" name="district" th:value="${profile.district}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            <input class="form-control" name="state" th:value="${profile.state}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">License number</label>
+                            <input class="form-control" name="licenseNumber" th:value="${profile.licenseNumber}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">License expiry</label>
+                            <input class="form-control" type="date" name="licenseExpiry" th:value="${profile.licenseExpiry}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Emergency contact</label>
+                            <input class="form-control" name="emergencyContact" th:value="${profile.emergencyContact}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="2" name="bio" th:text="${profile.bio}"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-hh-primary">Save profile</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

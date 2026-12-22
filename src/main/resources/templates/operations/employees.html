@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Drivers and helpers')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('employees')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Drivers & helpers')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Drivers &amp; helpers</h1>
+                    <p class="hh-page-sub">Manage crew profiles, licenses, and daily wage defaults</p>
+                </div>
+                <a class="btn-hh-secondary" th:href="@{/wages}">Open wage ledger</a>
+            </div>
+
+            <div class="hh-card mb-4">
+                <h2 class="hh-card-title mb-3">Add crew member</h2>
+                <form th:action="@{/employees/new}" method="post">
+                    <div class="row g-2">
+                        <div class="col-md-3"><label class="form-label">Full name</label><input class="form-control" name="fullName" required></div>
+                        <div class="col-md-2">
+                            <label class="form-label">Role</label>
+                            <select class="form-select" name="roleType">
+                                <option th:each="rt : ${roleTypes}" th:value="${rt}" th:text="${rt}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-2"><label class="form-label">Phone</label><input class="form-control" name="phone"></div>
+                        <div class="col-md-2"><label class="form-label">Default daily wage (₹)</label><input class="form-control mono" type="number" step="0.01" min="0" name="defaultDailyWage" value="500"></div>
+                        <div class="col-md-3"><label class="form-label">Linked login email (optional)</label><input class="form-control" type="email" name="linkEmail" placeholder="driver@example.com"></div>
+                        <div class="col-md-3"><label class="form-label">License number</label><input class="form-control" name="licenseNumber"></div>
+                        <div class="col-md-3"><label class="form-label">License expiry</label><input class="form-control" type="date" name="licenseExpiry"></div>
+                        <div class="col-md-3"><label class="form-label">Joining date</label><input class="form-control" type="date" name="joiningDate" th:value="${today}"></div>
+                        <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn-hh-accent w-100 justify-content-center">Add employee</button></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(employees)}" class="hh-empty">No drivers or helpers registered yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(employees)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>License</th><th>Expiry</th><th class="num-right">Daily wage</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr th:each="e : ${employees}">
+                                <td th:text="${e.fullName}">Name</td>
+                                <td><span class="hh-ledger-tag" th:text="${e.roleType}">DRIVER</span></td>
+                                <td class="small" th:text="${e.phone ?: '-'}">Phone</td>
+                                <td class="mono small" th:text="${e.licenseNumber ?: '-'}">-</td>
+                                <td class="mono small" th:text="${e.licenseExpiry ?: '-'}">-</td>
+                                <td class="num-right" th:text="${@money.format(e.defaultDailyWage)}">₹0.00</td>
+                                <td><span class="hh-status hh-status-pos" th:text="${e.status}">ACTIVE</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

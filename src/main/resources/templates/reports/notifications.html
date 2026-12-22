@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notifications')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('notifications')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Notifications')}"></header>
+        <main class="hh-content hh-enter">
+            <div class="hh-page-head">
+                <h1 class="hh-page-title">Notifications</h1>
+                <form th:action="@{/notifications/read-all}" method="post">
+                    <button type="submit" class="btn-hh-secondary btn-hh-sm">Mark all read</button>
+                </form>
+            </div>
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(notifications)}" class="hh-empty">No notifications yet.</div>
+                <div class="list-group list-group-flush" th:unless="${#lists.isEmpty(notifications)}">
+                    <div th:each="n : ${notifications}" class="p-3 border-bottom d-flex justify-content-between align-items-start gap-3"
+                         th:style="${n.read} ? '' : 'background:var(--hh-accent-soft);'">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="hh-ledger-tag" th:text="${n.category}">CAT</span>
+                                <strong class="small" th:text="${n.title}">Title</strong>
+                            </div>
+                            <div class="small text-secondary" th:text="${n.message}">msg</div>
+                            <div class="small text-muted mono mt-1" th:text="${n.createdAt}">time</div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <a th:if="${n.linkUrl}" th:href="@{${n.linkUrl}}" class="btn-hh-secondary btn-hh-sm">Open</a>
+                            <form th:unless="${n.read}" th:action="@{/notifications/{id}/read(id=${n.id})}" method="post">
+                                <button type="submit" class="btn-hh-secondary btn-hh-sm">Mark read</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

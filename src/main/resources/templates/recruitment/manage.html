@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage job listings')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('manage-jobs')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Manage recruitment')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h1 class="hh-page-title mb-3">Driver recruitment listings</h1>
+
+            <div class="hh-card mb-4">
+                <h2 class="hh-card-title mb-3">Publish new listing</h2>
+                <form th:action="@{/recruitment/manage/new}" method="post">
+                    <div class="row g-2">
+                        <div class="col-md-4"><label class="form-label">Job title</label><input class="form-control" name="title" required placeholder="Combine Harvester Driver"></div>
+                        <div class="col-md-3"><label class="form-label">Location</label><input class="form-control" name="location" required placeholder="Guntur, AP"></div>
+                        <div class="col-md-2"><label class="form-label">Type</label><select class="form-select" name="employmentType"><option value="SEASONAL">Seasonal</option><option value="FULL_TIME">Full time</option><option value="CONTRACT">Contract</option></select></div>
+                        <div class="col-md-3"><label class="form-label">Wage range</label><input class="form-control" name="wageRange" placeholder="₹1,000–₹1,400/day"></div>
+                        <div class="col-md-4"><label class="form-label">Experience required</label><input class="form-control" name="experienceReq" placeholder="2+ years paddy harvest"></div>
+                        <div class="col-md-4"><label class="form-label">License requirement</label><input class="form-control" name="licenseReq" placeholder="Valid HMV"></div>
+                        <div class="col-md-4"><label class="form-label">Deadline</label><input class="form-control" type="date" name="deadline"></div>
+                        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" rows="2" name="description" required></textarea></div>
+                    </div>
+                    <button type="submit" class="btn-hh-accent mt-3">Publish job</button>
+                </form>
+            </div>
+
+            <div class="hh-card-flush">
+                <div class="hh-card-head"><h2 class="hh-card-title">Your business listings</h2></div>
+                <div th:if="${#lists.isEmpty(jobs)}" class="hh-empty">No listings published yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(jobs)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Title</th><th>Location</th><th>Wage</th><th>Status</th><th>Applications</th></tr></thead>
+                        <tbody>
+                            <tr th:each="j : ${jobs}">
+                                <td class="fw-medium" th:text="${j.title}">Title</td>
+                                <td class="small" th:text="${j.location}">Loc</td>
+                                <td class="small" th:text="${j.wageRange ?: '-'}">Wage</td>
+                                <td>
+                                    <form th:action="@{/recruitment/manage/{id}/status(id=${j.id})}" method="post" class="d-flex gap-1">
+                                        <select class="form-select form-select-sm" name="status" onchange="this.form.submit()" style="width:120px;">
+                                            <option th:each="s : ${jobStatuses}" th:value="${s}" th:text="${s}" th:selected="${s == j.status}"></option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td><a class="btn-hh-secondary btn-hh-sm" th:href="@{/recruitment/manage/{id}/applications(id=${j.id})}">Review candidates</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Choose workspace')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+
+<nav class="hh-public-nav">
+    <a class="hh-brand p-0" th:href="@{/}">
+        <span class="hh-brand-mark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg>
+        </span>
+        <span>HarvesterHUb</span>
+    </a>
+    <a class="text-secondary small" th:href="@{/login}">Sign in</a>
+</nav>
+
+<main class="container py-5" style="max-width:960px;">
+    <div class="mb-4">
+        <h1 class="hh-page-title">Choose your workspace</h1>
+        <p class="hh-page-sub">Select the experience you want to open. Permissions are always verified on the server after sign-in.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="hh-card h-100 d-flex flex-column">
+                <span class="hh-ledger-tag mb-3 align-self-start">OWNER</span>
+                <h2 class="h5 mb-2" style="font-weight:500;">Harvester owner</h2>
+                <p class="small text-secondary mb-4">Manage combine harvesters, daily field work, diesel inventory, wages, farmer receivables, partnerships, and monthly closing.</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a class="btn-hh-primary btn-hh-sm" th:href="@{/login(intent='owner')}">Sign in</a>
+                    <a class="btn-hh-secondary btn-hh-sm" th:href="@{/register(intent='owner')}">Register</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="hh-card h-100 d-flex flex-column">
+                <span class="hh-ledger-tag mb-3 align-self-start">PARTNER</span>
+                <h2 class="h5 mb-2" style="font-weight:500;">Business partner</h2>
+                <p class="small text-secondary mb-4">Review Partnership Vault invitations, approve or reject change requests, inspect settlement statements, and verify reports.</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a class="btn-hh-primary btn-hh-sm" th:href="@{/login(intent='partner')}">Sign in</a>
+                    <a class="btn-hh-secondary btn-hh-sm" th:href="@{/register(intent='partner')}">Register</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="hh-card h-100 d-flex flex-column">
+                <span class="hh-ledger-tag mb-3 align-self-start">DRIVER</span>
+                <h2 class="h5 mb-2" style="font-weight:500;">Driver or operator</h2>
+                <p class="small text-secondary mb-4">View assigned machines, check personal wage statements, browse open harvester jobs, and track job applications.</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a class="btn-hh-primary btn-hh-sm" th:href="@{/login(intent='driver')}">Sign in</a>
+                    <a class="btn-hh-secondary btn-hh-sm" th:href="@{/register(intent='driver')}">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

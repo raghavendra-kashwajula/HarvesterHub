@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Open driver jobs')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell" sec:authorize="isAuthenticated()">
+    <aside th:replace="~{fragments/layout :: sidebar('jobs')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Driver recruitment')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h1 class="hh-page-title mb-3">Open driver jobs</h1>
+            <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">No open positions right now.</div>
+            <div class="row g-3" th:unless="${#lists.isEmpty(jobs)}">
+                <div class="col-md-6" th:each="j : ${jobs}">
+                    <div class="hh-card h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="hh-ledger-tag" th:text="${j.employmentType}">SEASONAL</span>
+                            <span class="small text-muted" th:text="${j.location}">Loc</span>
+                        </div>
+                        <h2 class="h5 mb-1" style="font-weight:500;" th:text="${j.title}">Title</h2>
+                        <div class="small text-secondary mb-2" th:text="${j.business.name + (j.wageRange != null ? ' · ' + j.wageRange : '')}">Biz</div>
+                        <p class="small text-secondary mb-3" th:text="${j.description}">Desc</p>
+                        <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View &amp; apply</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div sec:authorize="isAnonymous()">
+    <nav class="hh-public-nav">
+        <a class="hh-brand p-0" th:href="@{/}"><span class="hh-brand-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg></span><span>HarvesterHUb</span></a>
+        <div class="d-flex gap-3 align-items-center"><a class="text-secondary small" th:href="@{/login}">Sign in</a><a class="btn-hh-primary btn-hh-sm" th:href="@{/register(intent='driver')}">Register as driver</a></div>
+    </nav>
+    <main class="container py-4" style="max-width:1040px;">
+        <h1 class="hh-page-title mb-3">Open combine harvester driver jobs</h1>
+        <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">No open positions listed right now.</div>
+        <div class="row g-3" th:unless="${#lists.isEmpty(jobs)}">
+            <div class="col-md-6" th:each="j : ${jobs}">
+                <div class="hh-card h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between mb-2"><span class="hh-ledger-tag" th:text="${j.employmentType}">SEASONAL</span><span class="small text-muted" th:text="${j.location}">Loc</span></div>
+                    <h2 class="h5 mb-1" style="font-weight:500;" th:text="${j.title}">Title</h2>
+                    <div class="small text-secondary mb-2" th:text="${j.business.name + (j.wageRange != null ? ' · ' + j.wageRange : '')}">Biz</div>
+                    <p class="small text-secondary mb-3" th:text="${j.description}">Desc</p>
+                    <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View details</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

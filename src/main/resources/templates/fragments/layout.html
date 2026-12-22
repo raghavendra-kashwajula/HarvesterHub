@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' — HarvesterHUb'">HarvesterHUb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<!-- Inline Lucide-style SVG sprite (16px, stroke 1.5, zero emojis) -->
+<svg th:fragment="icons" xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8L16 8.6"/><path d="M3 11l3-3 4 4-3 3z"/><path d="M18 8l3 3-3 3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-10"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+</svg>
+
+<!-- Sidebar Fragment -->
+<aside th:fragment="sidebar(activeNav)" class="hh-sidebar" id="hhSidebar">
+    <a class="hh-brand" th:href="@{/}">
+        <span class="hh-brand-mark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg>
+        </span>
+        <span>HarvesterHUb</span>
+    </a>
+
+    <!-- Owner / Admin Operations Nav -->
+    <div sec:authorize="hasAnyRole('OWNER','ADMIN')">
+        <div class="hh-nav-group-label">Operations</div>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'owner-dashboard'} ? 'active'" th:href="@{/owner/dashboard}">
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Overview
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'machines'} ? 'active'" th:href="@{/machines}">
+            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>Machines
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'work'} ? 'active'" th:href="@{/work}">
+            <svg class="hh-nav-icon"><use href="#i-clipboard"/></svg>Daily work
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'farmers'} ? 'active'" th:href="@{/farmers}">
+            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Farmers &amp; receivables
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'employees'} ? 'active'" th:href="@{/employees}">
+            <svg class="hh-nav-icon"><use href="#i-user"/></svg>Drivers &amp; helpers
+        </a>
+
+        <div class="hh-nav-group-label">Finance</div>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'finance'} ? 'active'" th:href="@{/finance}">
+            <svg class="hh-nav-icon"><use href="#i-wallet"/></svg>Income &amp; expenses
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'fuel'} ? 'active'" th:href="@{/fuel}">
+            <svg class="hh-nav-icon"><use href="#i-droplet"/></svg>Fuel inventory
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'wages'} ? 'active'" th:href="@{/wages}">
+            <svg class="hh-nav-icon"><use href="#i-rupee"/></svg>Wage ledger
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'closing'} ? 'active'" th:href="@{/closing}">
+            <svg class="hh-nav-icon"><use href="#i-lock"/></svg>Monthly closing
+        </a>
+    </div>
+
+    <!-- Partner Nav -->
+    <div sec:authorize="hasAnyRole('OWNER','PARTNER','ADMIN')">
+        <div class="hh-nav-group-label">Partnerships</div>
+        <a sec:authorize="hasRole('PARTNER')" class="hh-nav-link" th:classappend="${activeNav == 'partner-dashboard'} ? 'active'" th:href="@{/partner/dashboard}">
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Partner view
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'partnerships'} ? 'active'" th:href="@{/partnerships}">
+            <svg class="hh-nav-icon"><use href="#i-handshake"/></svg>Partnerships
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'vault'} ? 'active'" th:href="@{/vault}">
+            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Partnership Vault
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'approvals'} ? 'active'" th:href="@{/approvals}">
+            <svg class="hh-nav-icon"><use href="#i-check-circle"/></svg>Approvals
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'settlements'} ? 'active'" th:href="@{/settlements}">
+            <svg class="hh-nav-icon"><use href="#i-scale"/></svg>Settlements
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'reports'} ? 'active'" th:href="@{/reports}">
+            <svg class="hh-nav-icon"><use href="#i-file-text"/></svg>Reports
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'audit'} ? 'active'" th:href="@{/audit}">
+            <svg class="hh-nav-icon"><use href="#i-history"/></svg>Audit history
+        </a>
+    </div>
+
+    <!-- Driver Nav -->
+    <div sec:authorize="hasRole('DRIVER') and !hasAnyRole('OWNER','ADMIN')">
+        <div class="hh-nav-group-label">Driver</div>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'driver-dashboard'} ? 'active'" th:href="@{/driver/dashboard}">
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Overview
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'driver-assignments'} ? 'active'" th:href="@{/driver/assignments}">
+            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>My machines
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'driver-wages'} ? 'active'" th:href="@{/driver/wages}">
+            <svg class="hh-nav-icon"><use href="#i-rupee"/></svg>My wages
+        </a>
+    </div>
+
+    <!-- Recruitment -->
+    <div class="hh-nav-group-label">Recruitment</div>
+    <a class="hh-nav-link" th:classappend="${activeNav == 'jobs'} ? 'active'" th:href="@{/recruitment}">
+        <svg class="hh-nav-icon"><use href="#i-briefcase"/></svg>Open jobs
+    </a>
+    <a sec:authorize="isAuthenticated()" class="hh-nav-link" th:classappend="${activeNav == 'my-apps'} ? 'active'" th:href="@{/recruitment/my-applications}">
+        <svg class="hh-nav-icon"><use href="#i-clipboard"/></svg>My applications
+    </a>
+    <a sec:authorize="hasAnyRole('OWNER','ADMIN')" class="hh-nav-link" th:classappend="${activeNav == 'manage-jobs'} ? 'active'" th:href="@{/recruitment/manage}">
+        <svg class="hh-nav-icon"><use href="#i-users"/></svg>Manage listings
+    </a>
+
+    <!-- Admin Section -->
+    <div sec:authorize="hasRole('ADMIN')">
+        <div class="hh-nav-group-label">Administration</div>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'admin-dashboard'} ? 'active'" th:href="@{/admin/dashboard}">
+            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Admin overview
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'admin-users'} ? 'active'" th:href="@{/admin/users}">
+            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Users
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'admin-businesses'} ? 'active'" th:href="@{/admin/businesses}">
+            <svg class="hh-nav-icon"><use href="#i-briefcase"/></svg>Businesses
+        </a>
+    </div>
+
+    <!-- Account -->
+    <div class="hh-sidebar-footer">
+        <a class="hh-nav-link" th:classappend="${activeNav == 'notifications'} ? 'active'" th:href="@{/notifications}">
+            <svg class="hh-nav-icon"><use href="#i-bell"/></svg>Notifications
+            <span class="hh-nav-count" th:if="${unreadNotifications != null and unreadNotifications > 0}" th:text="${unreadNotifications}">0</span>
+        </a>
+        <a class="hh-nav-link" th:classappend="${activeNav == 'profile'} ? 'active'" th:href="@{/profile}">
+            <svg class="hh-nav-icon"><use href="#i-user"/></svg>Profile
+        </a>
+        <a sec:authorize="hasAnyRole('OWNER','ADMIN')" class="hh-nav-link" th:classappend="${activeNav == 'settings'} ? 'active'" th:href="@{/settings}">
+            <svg class="hh-nav-icon"><use href="#i-settings"/></svg>Settings
+        </a>
+        <form th:action="@{/logout}" method="post" class="mt-1">
+            <button type="submit" class="hh-nav-link w-100 border-0 bg-transparent text-start">
+                <svg class="hh-nav-icon"><use href="#i-log-out"/></svg>Sign out
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- Topbar Fragment -->
+<header th:fragment="topbar(pageContext)" class="hh-topbar">
+    <div class="hh-topbar-left">
+        <button type="button" class="hh-mobile-toggle" id="sidebarToggle" aria-label="Toggle menu">
+            <svg width="16" height="16"><use href="#i-menu"/></svg>
+        </button>
+        <span class="hh-topbar-title" th:text="${pageContext}">Dashboard</span>
+    </div>
+    <div class="hh-topbar-right">
+        <form th:if="${currentUserRoles != null and #lists.size(currentUserRoles) > 1}"
+              th:action="@{/switch-role}" method="post" class="d-flex align-items-center gap-2">
+            <select name="targetRole" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+                <option th:each="r : ${currentUserRoles}" th:value="${r.name()}" th:text="${r.name()}"
+                        th:selected="${r.name() == activeRole}">ROLE</option>
+            </select>
+        </form>
+        <span class="text-secondary small d-none d-md-inline" th:text="${currentUserName}">User</span>
+        <span class="hh-ledger-tag" th:text="${activeRole}">OWNER</span>
+    </div>
+</header>
+
+<!-- Alerts Fragment -->
+<div th:fragment="alerts">
+    <div th:if="${successMsg}" class="hh-alert hh-alert-success" data-autohide="true" role="status">
+        <span th:text="${successMsg}">Done</span>
+    </div>
+    <div th:if="${errorMsg}" class="hh-alert hh-alert-error" role="alert">
+        <span th:text="${errorMsg}">Error</span>
+    </div>
+    <div th:if="${generatedInviteToken}" class="hh-alert hh-alert-info" role="alert">
+        <div>
+            <strong>One-time invitation token (copy now, stored only as SHA-256 hash):</strong>
+            <div class="mono mt-1 user-select-all" th:text="${generatedInviteToken}">token</div>
+            <div class="small mt-1">Share this link with the invited partner:
+                <code th:text="'/vault?token=' + ${generatedInviteToken}">/vault?token=...</code>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts Fragment -->
+<div th:fragment="scripts">
+    <div class="hh-backdrop" id="hhBackdrop"></div>
+    <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/app.js}"></script>
+</div>
+
+</body>
+</html>

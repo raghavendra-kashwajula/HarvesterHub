@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Audit history')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('audit')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Audit history')}"></header>
+        <main class="hh-content hh-enter">
+            <h1 class="hh-page-title mb-3">Audit history</h1>
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(events)}" class="hh-empty">No audit events recorded yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(events)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th><th>Reason</th><th>Recorded values</th></tr></thead>
+                        <tbody>
+                            <tr th:each="ev : ${events}">
+                                <td class="mono small" th:text="${ev.createdAt}">t</td>
+                                <td class="small" th:text="${ev.actorEmail}">u</td>
+                                <td><span class="hh-ledger-tag" th:text="${ev.action}">ACT</span></td>
+                                <td class="small" th:text="${ev.entityType + ' #' + (ev.entityId ?: '-')}">E</td>
+                                <td class="small" th:text="${ev.reason}">r</td>
+                                <td class="mono small text-muted" th:text="${ev.newValues}">v</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

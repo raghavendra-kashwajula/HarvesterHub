@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Daily work')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('work')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Daily agricultural work')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Daily work</h1>
+                    <p class="hh-page-sub">Completed work generates a single receivable charge. Collection is recorded separately.</p>
+                </div>
+            </div>
+
+            <div class="hh-card mb-4">
+                <h2 class="hh-card-title mb-3">Record work entry</h2>
+                <form th:action="@{/work/new}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <label class="form-label">Work date</label>
+                            <input class="form-control" type="date" name="workDate" th:value="${today}" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Machine</label>
+                            <select class="form-select" name="machineId" required>
+                                <option value="">Select machine</option>
+                                <option th:each="m : ${machines}" th:value="${m.id}" th:text="${m.machineName}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Farmer</label>
+                            <select class="form-select" name="farmerId" required>
+                                <option value="">Select farmer</option>
+                                <option th:each="f : ${farmers}" th:value="${f.id}" th:text="${f.name + (f.village != null ? ' — ' + f.village : '')}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Crop / work type</label>
+                            <input class="form-control" name="cropOrWorkType" required placeholder="Paddy harvesting">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Land area</label>
+                            <input class="form-control mono" id="workLandArea" type="number" step="0.01" min="0.01" name="landArea" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Unit</label>
+                            <select class="form-select" name="areaUnit">
+                                <option value="ACRE">Acre</option>
+                                <option value="HECTARE">Hectare</option>
+                                <option value="HOUR">Hour</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Agreed rate (₹)</label>
+                            <input class="form-control mono" id="workAgreedRate" type="number" step="0.01" min="0.01" name="agreedRate" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Driver</label>
+                            <select class="form-select" name="driverEmployeeId">
+                                <option value="">None</option>
+                                <option th:each="e : ${employees}" th:if="${e.roleType.name() == 'DRIVER'}" th:value="${e.id}" th:text="${e.fullName}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Helper</label>
+                            <select class="form-select" name="helperEmployeeId">
+                                <option value="">None</option>
+                                <option th:each="e : ${employees}" th:if="${e.roleType.name() == 'HELPER'}" th:value="${e.id}" th:text="${e.fullName}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Village</label>
+                            <input class="form-control" name="village">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Work status</label>
+                            <select class="form-select" name="workStatus">
+                                <option th:each="ws : ${workStatuses}" th:value="${ws}" th:text="${ws}" th:selected="${ws.name() == 'COMPLETED'}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Notes</label>
+                            <input class="form-control" name="notes">
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="mono small text-secondary" id="workChargePreview">Estimated charge: ₹0.00</span>
+                        <button type="submit" class="btn-hh-accent">Save work entry</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="hh-card-flush">
+                <div class="hh-card-head"><h2 class="hh-card-title">Work log</h2></div>
+                <div th:if="${#lists.isEmpty(works)}" class="hh-empty">No work entries recorded yet.</div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(works)}">
+                    <table class="hh-table">
+                        <thead>
+                            <tr><th>Date</th><th>Machine</th><th>Farmer</th><th>Work</th><th class="num-right">Area</th><th class="num-right">Rate</th><th class="num-right">Charge</th><th>Work</th><th>Payment</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="w : ${works}">
+                                <td class="mono small" th:text="${w.workDate}">Date</td>
+                                <td th:text="${w.machine.machineName}">M</td>
+                                <td th:text="${w.farmer.name}">F</td>
+                                <td th:text="${w.cropOrWorkType}">Crop</td>
+                                <td class="num-right" th:text="${w.landArea + ' ' + w.areaUnit}">0</td>
+                                <td class="num-right" th:text="${@money.format(w.agreedRate)}">₹0.00</td>
+                                <td class="num-right" th:text="${@money.format(w.calculatedCharge)}">₹0.00</td>
+                                <td><span class="hh-status" th:text="${w.workStatus}">COMPLETED</span></td>
+                                <td>
+                                    <span class="hh-status"
+                                          th:classappend="${w.paymentStatus.name() == 'PAID'} ? 'hh-status-pos' : (${w.paymentStatus.name() == 'PARTIAL'} ? 'hh-status-warn' : 'hh-status-neg')"
+                                          th:text="${w.paymentStatus}">UNPAID</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

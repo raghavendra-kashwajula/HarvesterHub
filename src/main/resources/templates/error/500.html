@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<div class="hh-auth-wrap">
+    <div class="hh-auth-card text-center">
+        <div class="hh-ledger-tag mb-3">500</div>
+        <h1 class="h4 mb-2" style="font-weight:500;" th:text="${errorTitle} ?: 'Something went wrong'">Something went wrong</h1>
+        <p class="small text-secondary mb-4" th:text="${errorMessage} ?: 'An unexpected error occurred. Internal details are hidden.'"></p>
+        <a class="btn-hh-primary" th:href="@{/}">Return home</a>
+    </div>
+</div>
+</body>
+</html>

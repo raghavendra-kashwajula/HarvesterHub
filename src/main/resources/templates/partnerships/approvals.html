@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Approvals')}"></head>
+<body>
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+<div class="hh-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('approvals')}"></aside>
+    <div class="hh-main">
+        <header th:replace="~{fragments/layout :: topbar('Approval inbox')}"></header>
+        <main class="hh-content hh-enter">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <div class="hh-page-head">
+                <div>
+                    <h1 class="hh-page-title">Approval inbox</h1>
+                    <p class="hh-page-sub">Consequential partnership changes waiting for your independent decision</p>
+                </div>
+            </div>
+
+            <div class="hh-card-flush">
+                <div th:if="${#lists.isEmpty(pendingApprovals)}" class="hh-empty">
+                    <div class="hh-empty-title">No pending approvals</div>
+                    You are all caught up.
+                </div>
+                <div class="hh-table-wrap" th:unless="${#lists.isEmpty(pendingApprovals)}">
+                    <table class="hh-table">
+                        <thead><tr><th>Partnership</th><th>Requested by</th><th>Proposal &amp; reason</th><th>Decision</th></tr></thead>
+                        <tbody>
+                            <tr th:each="app : ${pendingApprovals}">
+                                <td><a class="fw-medium" th:href="@{/partnerships/{id}(id=${app.changeRequest.partnership.id})}" th:text="${app.changeRequest.partnership.name}">P</a></td>
+                                <td class="small" th:text="${app.changeRequest.requestedBy.fullName}">Req</td>
+                                <td class="small">
+                                    <div class="fw-medium" th:text="${app.changeRequest.proposedSummary}">Summary</div>
+                                    <div class="text-secondary" th:text="'Reason: ' + ${app.changeRequest.reason}">Reason</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <form th:action="@{/approvals/{id}/decide(id=${app.changeRequest.id})}" method="post" class="d-flex gap-1">
+                                            <input type="hidden" name="approve" value="true">
+                                            <input class="form-control form-control-sm" name="comment" placeholder="Note (optional)" style="width:140px;">
+                                            <button type="submit" class="btn-hh-accent btn-hh-sm">Approve</button>
+                                        </form>
+                                        <form th:action="@{/approvals/{id}/decide(id=${app.changeRequest.id})}" method="post">
+                                            <input type="hidden" name="approve" value="false">
+                                            <button type="submit" class="btn-hh-danger">Reject</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
