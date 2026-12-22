@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌾 HarvesterHUb
+# 🌾 HarvesterHub
 
 ### A unified management platform for combine-harvester businesses
 
@@ -18,7 +18,7 @@ Track field operations, customers, income, expenses, diesel inventory, wages, an
 
 ## 📌 Overview
 
-**HarvesterHUb** is a full-stack web application designed for combine-harvester owners and their teams. It brings day-to-day field operations and business accounting into one place, reducing scattered records and making it easier to understand operational performance and outstanding payments.
+**HarvesterHub** is a full-stack web application designed for combine-harvester owners and their teams. It brings day-to-day field operations and business accounting into one place, reducing scattered records and making it easier to understand operational performance and outstanding payments.
 
 The project is built with Java and Spring Boot, server-rendered Thymeleaf pages, and MySQL. Flyway manages versioned database migrations.
 
@@ -43,19 +43,19 @@ The project is built with Java and Spring Boot, server-rendered Thymeleaf pages,
 
 A summary of operational performance, cash movement, receivables, fleet status, and diesel inventory.
 
-![HarvesterHUb owner dashboard](docs/screenshots/dashboard.png)
+![HarvesterHub owner dashboard](docs/screenshots/dashboard.png)
 
 ### Daily work entry
 
 Record completed agricultural work and the charge associated with the work entry.
 
-![HarvesterHUb daily work](docs/screenshots/daily-work.png)
+![HarvesterHub daily work](docs/screenshots/daily-work.png)
 
 ### Farmers and receivables
 
 Review customer charges, partial payments, outstanding balances, and payment history.
 
-![HarvesterHUb farmers and receivables](docs/screenshots/farmers-receivables.png)
+![HarvesterHub farmers and receivables](docs/screenshots/farmers-receivables.png)
 
 ## 🧰 Technology Stack
 
