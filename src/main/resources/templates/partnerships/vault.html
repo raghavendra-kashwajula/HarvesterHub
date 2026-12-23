@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Partnership Vault')}"></head>
+<head th:replace="~{fragments/layout :: head('Partner invitations')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('vault')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Partnership Vault')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Partner invitations')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Partnership Vault</h1>
-                    <p class="hh-page-sub">Review cryptographically bound invitations before explicitly accepting or declining</p>
+                    <h1 class="hh-page-title">Partner invitations</h1>
+                    <p class="hh-page-sub">Check the invitation details before you accept or decline.</p>
                 </div>
             </div>
 
             <div class="hh-card mb-4" style="max-width:680px;">
-                <h2 class="hh-card-title mb-2">Open invitation by token</h2>
-                <p class="small text-secondary mb-3">Opening an invitation link never activates a partnership automatically.</p>
+                <h2 class="hh-card-title mb-2">Review an invitation link</h2>
+                <p class="small text-secondary mb-3">Opening the link does not add you as a partner. You must accept the invitation.</p>
                 <form method="get" th:action="@{/vault}" class="d-flex gap-2">
-                    <input class="form-control mono" name="token" th:value="${previewToken}" placeholder="Paste invitation token" required>
-                    <button type="submit" class="btn-hh-secondary">Inspect</button>
+                    <input class="form-control mono" name="token" th:value="${previewToken}" placeholder="Paste invitation code" required>
+                    <button type="submit" class="btn-hh-secondary">Review invitation</button>
                 </form>
             </div>
 
@@ -29,22 +29,22 @@
             <div th:if="${previewInvitation != null}" class="hh-card mb-4" style="max-width:680px;border-color:var(--hh-accent);">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                        <span class="hh-ledger-tag mb-2">VAULT INVITATION</span>
-                        <h2 class="h5 mb-0" style="font-weight:500;" th:text="${previewInvitation.partnership.name}">Partnership</h2>
+                        <span class="hh-ledger-tag mb-2">PARTNER INVITATION</span>
+                        <h2 class="h5 mb-0" style="font-weight:500;" th:text="${previewInvitation.partnership.name}">Partner agreement</h2>
                         <div class="small text-secondary" th:text="'Business: ' + ${previewInvitation.business.name} + ' · Invited by ' + ${previewInvitation.invitedBy.fullName}">Biz</div>
                     </div>
                     <span class="hh-status" th:classappend="${previewInvitation.status.name() == 'PENDING'} ? 'hh-status-warn' : ''" th:text="${previewInvitation.status}">PENDING</span>
                 </div>
 
                 <div class="row g-3 mb-3 py-2 border-top border-bottom">
-                    <div class="col-4"><div class="small text-muted">Recipient email</div><div class="small mono" th:text="${previewInvitation.intendedEmail}">email</div></div>
-                    <div class="col-4"><div class="small text-muted">Profit share</div><div class="mono fw-medium" th:text="${@money.formatPct(previewInvitation.proposedProfitPct)}">50%</div></div>
-                    <div class="col-4"><div class="small text-muted">Expense share</div><div class="mono fw-medium" th:text="${@money.formatPct(previewInvitation.proposedExpensePct)}">50%</div></div>
+                    <div class="col-4"><div class="small text-muted">Sent to email</div><div class="small mono" th:text="${previewInvitation.intendedEmail}">email</div></div>
+                    <div class="col-4"><div class="small text-muted">Share of profit</div><div class="mono fw-medium" th:text="${@money.formatPct(previewInvitation.proposedProfitPct)}">50%</div></div>
+                    <div class="col-4"><div class="small text-muted">Share of costs</div><div class="mono fw-medium" th:text="${@money.formatPct(previewInvitation.proposedExpensePct)}">50%</div></div>
                 </div>
                 <p class="small text-secondary" th:if="${previewInvitation.proposedTerms}" th:text="${previewInvitation.proposedTerms}"></p>
 
                 <div th:if="${!tokenMatchesUser}" class="hh-alert hh-alert-error mb-0">
-                    This invitation is bound to a different email address than your signed-in account.
+                    This invitation was sent to a different email address. Sign in with that email to continue.
                 </div>
 
                 <div th:if="${tokenMatchesUser and previewInvitation.status.name() == 'PENDING'}" class="d-flex gap-2">
@@ -62,11 +62,11 @@
             </div>
 
             <div class="hh-card-flush">
-                <div class="hh-card-head"><h2 class="hh-card-title">Pending invitations addressed to you</h2></div>
-                <div th:if="${#lists.isEmpty(pendingInvitations)}" class="hh-empty">No pending invitations for your email address.</div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Invitations sent to you</h2></div>
+                <div th:if="${#lists.isEmpty(pendingInvitations)}" class="hh-empty">No invitations have been sent to your email address.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(pendingInvitations)}">
                     <table class="hh-table">
-                        <thead><tr><th>Partnership</th><th>Invited by</th><th class="num-right">Profit %</th><th class="num-right">Expense %</th><th>Expires</th><th>Status</th></tr></thead>
+                        <thead><tr><th>Partner agreement</th><th>Invited by</th><th class="num-right">Profit share (%)</th><th class="num-right">Cost share (%)</th><th>Expires</th><th>Status</th></tr></thead>
                         <tbody>
                             <tr th:each="inv : ${pendingInvitations}">
                                 <td class="fw-medium" th:text="${inv.partnership.name}">P</td>
@@ -74,7 +74,7 @@
                                 <td class="num-right" th:text="${@money.formatPct(inv.proposedProfitPct)}">50%</td>
                                 <td class="num-right" th:text="${@money.formatPct(inv.proposedExpensePct)}">50%</td>
                                 <td class="mono small" th:text="${inv.expiresAt}">exp</td>
-                                <td><span class="hh-status hh-status-warn">Use token link to review</span></td>
+                                <td><span class="hh-status hh-status-warn">Open the invitation link to review</span></td>
                             </tr>
                         </tbody>
                     </table>

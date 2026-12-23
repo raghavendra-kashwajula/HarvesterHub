@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Audit history')}"></head>
+<head th:replace="~{fragments/layout :: head('Change history')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('audit')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Audit history')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Change history')}"></header>
         <main class="hh-content hh-enter">
-            <h1 class="hh-page-title mb-3">Audit history</h1>
+            <h1 class="hh-page-title mb-3">Change history</h1>
             <div class="hh-card-flush">
-                <div th:if="${#lists.isEmpty(events)}" class="hh-empty">No audit events recorded yet.</div>
+                <div th:if="${#lists.isEmpty(events)}" class="hh-empty">No changes have been recorded yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(events)}">
                     <table class="hh-table">
-                        <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th><th>Reason</th><th>Recorded values</th></tr></thead>
+                        <thead><tr><th>Date and time</th><th>Changed by</th><th>Action</th><th>Record</th><th>Reason</th><th>Saved details</th></tr></thead>
                         <tbody>
                             <tr th:each="ev : ${events}">
                                 <td class="mono small" th:text="${ev.createdAt}">t</td>

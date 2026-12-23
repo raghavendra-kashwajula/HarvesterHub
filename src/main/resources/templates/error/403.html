@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Access denied')}"></head>
+<head th:replace="~{fragments/layout :: head('You cannot open this page')}"></head>
 <body>
 <div class="hh-auth-wrap">
     <div class="hh-auth-card text-center">
         <div class="hh-ledger-tag mb-3">403</div>
-        <h1 class="h4 mb-2" style="font-weight:500;">Access denied</h1>
-        <p class="small text-secondary mb-4" th:text="${errorMessage} ?: 'You do not have permission to open this page.'"></p>
-        <a class="btn-hh-primary" th:href="@{/}">Return home</a>
+        <h1 class="h4 mb-2" style="font-weight:500;">You cannot open this page</h1>
+        <p class="small text-secondary mb-4" th:text="${errorMessage} ?: 'Your account does not have access to this page. Ask the owner if you think this is a mistake.'"></p>
+        <a class="btn-hh-primary" th:href="@{/}">Go to home page</a>
     </div>
 </div>
 </body>

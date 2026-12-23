@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('My applications')}"></head>
+<head th:replace="~{fragments/layout :: head('My job applications')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('my-apps')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('My applications')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('My job applications')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
-            <h1 class="hh-page-title mb-3">My applications</h1>
+            <h1 class="hh-page-title mb-3">My job applications</h1>
             <div class="hh-card-flush">
-                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">You have not applied to any job listings yet.</div>
+                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">You have not applied for any driver jobs yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(applications)}">
                     <table class="hh-table">
                         <thead><tr><th>Job</th><th>Business</th><th>Applied</th><th>Status</th><th></th></tr></thead>

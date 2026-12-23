@@ -1,46 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Financial reports')}"></head>
+<head th:replace="~{fragments/layout :: head('Money reports')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('reports')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Financial reports')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Money reports')}"></header>
         <main class="hh-content hh-enter">
-            <div th:if="${noBusiness}" class="hh-card hh-empty">No business or partnership report access is linked to this account.</div>
+            <div th:if="${noBusiness}" class="hh-card hh-empty">This account cannot open business or partner reports. Ask the owner to check your access.</div>
 
             <div th:unless="${noBusiness}">
                 <div class="hh-page-head">
                     <div>
-                        <h1 class="hh-page-title">Financial reports</h1>
+                        <h1 class="hh-page-title">Money reports</h1>
                         <p class="hh-page-sub" th:text="${business.name} + ' · ' + ${start} + ' to ' + ${end}"></p>
                     </div>
-                    <button type="button" class="btn-hh-secondary no-print" onclick="window.print()">Print report</button>
+                    <button type="button" class="btn-hh-secondary no-print" onclick="window.print()">Print this report</button>
                 </div>
 
                 <form method="get" th:action="@{/reports}" class="hh-card mb-4 no-print d-flex flex-wrap gap-2 align-items-end">
                     <div><label class="form-label">Start date</label><input class="form-control" type="date" name="start" th:value="${start}"></div>
                     <div><label class="form-label">End date</label><input class="form-control" type="date" name="end" th:value="${end}"></div>
-                    <button type="submit" class="btn-hh-primary">Apply</button>
+                    <button type="submit" class="btn-hh-primary">Show report</button>
                     <a class="btn-hh-secondary" th:href="@{/reports(preset='today')}">Today</a>
                     <a class="btn-hh-secondary" th:href="@{/reports(preset='prevMonth')}">Previous month</a>
-                    <a class="btn-hh-secondary" th:href="@{/reports(preset='fy')}">Financial year</a>
+                    <a class="btn-hh-secondary" th:href="@{/reports(preset='fy')}">Financial year (April to March)</a>
                 </form>
 
                 <div class="row g-3 mb-4">
-                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Income earned</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.incomeEarned())}">0</div></div></div>
-                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Operating expenses</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingExpenses())}">0</div></div></div>
-                    <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label"><span>Operating profit</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingProfit())}">0</div></div></div>
-                    <div class="col-md-4"><div class="hh-stat hh-stat-pos"><div class="hh-stat-label"><span>Cash inflow</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.cashInflow())}">0</div></div></div>
-                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Cash outflow</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.cashOutflow())}">0</div></div></div>
-                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Net cash flow</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.netCashFlow())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Money earned</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.incomeEarned())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Costs</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingExpenses())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label"><span>Profit after costs</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingProfit())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat hh-stat-pos"><div class="hh-stat-label"><span>Money received</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.cashInflow())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Money paid out</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.cashOutflow())}">0</div></div></div>
+                    <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Money in minus money out</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.netCashFlow())}">0</div></div></div>
                 </div>
 
                 <div class="row g-3">
                     <div class="col-lg-5">
                         <div class="hh-card-flush h-100">
-                            <div class="hh-card-head"><h2 class="hh-card-title">Expenses by category</h2></div>
+                            <div class="hh-card-head"><h2 class="hh-card-title">Costs by type</h2></div>
                             <div th:if="${#maps.isEmpty(summary.expensesByCategory())}" class="hh-empty">No expenses in this period.</div>
                             <div class="hh-table-wrap" th:unless="${#maps.isEmpty(summary.expensesByCategory())}">
                                 <table class="hh-table">
@@ -57,10 +57,10 @@
                     </div>
                     <div class="col-lg-7">
                         <div class="hh-card-flush h-100">
-                            <div class="hh-card-head"><h2 class="hh-card-title">All-time profit by machine</h2></div>
+                            <div class="hh-card-head"><h2 class="hh-card-title">Total profit by harvester</h2></div>
                             <div class="hh-table-wrap">
                                 <table class="hh-table">
-                                    <thead><tr><th>Machine</th><th class="num-right">Jobs</th><th class="num-right">Income</th><th class="num-right">Expenses</th><th class="num-right">Profit</th></tr></thead>
+                                    <thead><tr><th>Harvester</th><th class="num-right">Work jobs</th><th class="num-right">Income</th><th class="num-right">Costs</th><th class="num-right">Profit</th></tr></thead>
                                     <tbody>
                                         <tr th:each="r : ${machineRows}">
                                             <td th:text="${r.machine().getMachineName()}">M</td>

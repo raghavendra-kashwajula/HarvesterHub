@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Partner overview')}"></head>
+<head th:replace="~{fragments/layout :: head('Partner home')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
@@ -11,30 +11,30 @@
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Partner overview</h1>
-                    <p class="hh-page-sub">Track active partnerships, Vault invitations, approvals, and settlement balances</p>
+                    <h1 class="hh-page-title">Partner home</h1>
+                    <p class="hh-page-sub">See your partner agreements, invitations, requests to review, and amounts to pay or receive.</p>
                 </div>
-                <a class="btn-hh-primary" th:href="@{/vault}">Open Partnership Vault</a>
+                <a class="btn-hh-primary" th:href="@{/vault}">View partner invitations</a>
             </div>
 
             <div class="row g-3 mb-4">
                 <div class="col-md-4">
                     <a class="hh-stat" th:href="@{/partnerships}">
-                        <div class="hh-stat-label">Active partnerships</div>
+                        <div class="hh-stat-label">Current partner agreements</div>
                         <div class="hh-stat-value" th:text="${#lists.size(memberships)}">0</div>
                         <div class="hh-stat-note">View agreements &amp; versions</div>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a class="hh-stat hh-stat-accent" th:href="@{/settlements}">
-                        <div class="hh-stat-label"><span>Net settlement balance</span><span class="hh-ledger-tag">SETTLE</span></div>
+                        <div class="hh-stat-label"><span>Amount to pay or receive</span><span class="hh-ledger-tag">PARTNER</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(netBalance)}">₹0.00</div>
-                        <div class="hh-stat-note">+ business owes you · − you owe business</div>
+                        <div class="hh-stat-note">+ the business owes you · − you owe the business</div>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a class="hh-stat" th:href="@{/approvals}">
-                        <div class="hh-stat-label">Pending approvals</div>
+                        <div class="hh-stat-label">Requests to review</div>
                         <div class="hh-stat-value" th:text="${#lists.size(pendingApprovals)}">0</div>
                         <div class="hh-stat-note" th:text="${#lists.size(pendingInvitations)} + ' vault invitations waiting'">Invites</div>
                     </a>
@@ -43,23 +43,23 @@
 
             <div class="hh-card-flush">
                 <div class="hh-card-head">
-                    <h2 class="hh-card-title">My partnership statements</h2>
-                    <a class="small text-secondary" th:href="@{/settlements}">Full statements</a>
+                    <h2 class="hh-card-title">My partner balances</h2>
+                    <a class="small text-secondary" th:href="@{/settlements}">View all balances</a>
                 </div>
                 <div th:if="${#lists.isEmpty(myStatements)}" class="hh-empty">
-                    <div class="hh-empty-title">No partnership memberships yet</div>
-                    Review any pending invitation inside the Partnership Vault.
+                    <div class="hh-empty-title">No partner agreements yet</div>
+                    Check your partner invitations to accept an agreement.
                 </div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(myStatements)}">
                     <table class="hh-table">
                         <thead>
                             <tr>
-                                <th>Partnership</th>
-                                <th class="num-right">Profit %</th>
-                                <th class="num-right">Expense %</th>
-                                <th class="num-right">Personal paid</th>
-                                <th class="num-right">Expense alloc</th>
-                                <th class="num-right">Profit alloc</th>
+                                <th>Partner agreement</th>
+                                <th class="num-right">Profit share (%)</th>
+                                <th class="num-right">Cost share (%)</th>
+                                <th class="num-right">Costs you paid</th>
+                                <th class="num-right">Share of costs</th>
+                                <th class="num-right">Share of profit</th>
                                 <th class="num-right">Closing balance</th>
                             </tr>
                         </thead>

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('My machines')}"></head>
+<head th:replace="~{fragments/layout :: head('My harvesters')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('driver-assignments')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Assigned machines')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Assigned harvesters')}"></header>
         <main class="hh-content hh-enter">
-            <h1 class="hh-page-title mb-3">My assigned machines</h1>
+            <h1 class="hh-page-title mb-3">My assigned harvesters</h1>
             <div class="hh-card-flush">
-                <div th:if="${#lists.isEmpty(assignedMachines)}" class="hh-empty">No machines are currently assigned to you.</div>
+                <div th:if="${#lists.isEmpty(assignedMachines)}" class="hh-empty">No harvesters have been assigned to you yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(assignedMachines)}">
                     <table class="hh-table">
-                        <thead><tr><th>Machine</th><th>Registration</th><th>Make / Model</th><th>Business</th><th>Status</th></tr></thead>
+                        <thead><tr><th>Harvester</th><th>Registration number</th><th>Brand / model</th><th>Business</th><th>Status</th></tr></thead>
                         <tbody>
                             <tr th:each="m : ${assignedMachines}">
                                 <td th:text="${m.machineName}">M</td>

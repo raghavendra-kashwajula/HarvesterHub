@@ -8,24 +8,24 @@
     <div class="hh-main">
         <header th:replace="~{fragments/layout :: topbar('Administration')}"></header>
         <main class="hh-content hh-enter">
-            <h1 class="hh-page-title mb-4">Platform administration</h1>
+            <h1 class="hh-page-title mb-4">Site administration</h1>
             <div class="row g-3 mb-4">
-                <div class="col-md-3"><a class="hh-stat" th:href="@{/admin/users}"><div class="hh-stat-label">Total users</div><div class="hh-stat-value" th:text="${totalUsers}">0</div><div class="hh-stat-note" th:text="${ownerCount} + ' owners · ' + ${partnerCount} + ' partners · ' + ${driverCount} + ' drivers'">Roles</div></a></div>
+                <div class="col-md-3"><a class="hh-stat" th:href="@{/admin/users}"><div class="hh-stat-label">People registered</div><div class="hh-stat-value" th:text="${totalUsers}">0</div><div class="hh-stat-note" th:text="${ownerCount} + ' owners · ' + ${partnerCount} + ' partners · ' + ${driverCount} + ' drivers'">Roles</div></a></div>
                 <div class="col-md-3"><a class="hh-stat" th:href="@{/admin/businesses}"><div class="hh-stat-label">Businesses</div><div class="hh-stat-value" th:text="${totalBusinesses}">0</div></a></div>
-                <div class="col-md-3"><div class="hh-stat"><div class="hh-stat-label">Total machines</div><div class="hh-stat-value" th:text="${totalMachines}">0</div></div></div>
-                <div class="col-md-3"><a class="hh-stat" th:href="@{/admin/audit}"><div class="hh-stat-label">Audit events</div><div class="hh-stat-value" th:text="${#lists.size(recentAudit)}">0</div></a></div>
+                <div class="col-md-3"><div class="hh-stat"><div class="hh-stat-label">Total harvesters</div><div class="hh-stat-value" th:text="${totalMachines}">0</div></div></div>
+                <div class="col-md-3"><a class="hh-stat" th:href="@{/admin/audit}"><div class="hh-stat-label">Recent changes</div><div class="hh-stat-value" th:text="${#lists.size(recentAudit)}">0</div></a></div>
             </div>
             <div class="hh-card-flush">
-                <div class="hh-card-head"><h2 class="hh-card-title">Recent audit events</h2><a class="small text-secondary" th:href="@{/admin/audit}">View all</a></div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Recent changes</h2><a class="small text-secondary" th:href="@{/admin/audit}">View all</a></div>
                 <div class="hh-table-wrap">
                     <table class="hh-table">
-                        <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+                        <thead><tr><th>Time</th><th>Changed by</th><th>Action</th><th>Record</th><th>Details</th></tr></thead>
                         <tbody>
                             <tr th:each="ev : ${recentAudit}">
                                 <td class="mono small" th:text="${ev.createdAt}">time</td>
                                 <td class="small" th:text="${ev.actorEmail}">actor</td>
                                 <td><span class="hh-ledger-tag" th:text="${ev.action}">ACTION</span></td>
-                                <td class="small" th:text="${ev.entityType + ' #' + (ev.entityId ?: '-')}">Entity</td>
+                                <td class="small" th:text="${ev.entityType + ' #' + (ev.entityId ?: '-')}">Record</td>
                                 <td class="small text-secondary" th:text="${ev.reason}">reason</td>
                             </tr>
                         </tbody>

@@ -6,24 +6,24 @@
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('approvals')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Approval inbox')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Requests to review')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Approval inbox</h1>
-                    <p class="hh-page-sub">Consequential partnership changes waiting for your independent decision</p>
+                    <h1 class="hh-page-title">Requests to review</h1>
+                    <p class="hh-page-sub">Partner agreement changes waiting for your decision</p>
                 </div>
             </div>
 
             <div class="hh-card-flush">
                 <div th:if="${#lists.isEmpty(pendingApprovals)}" class="hh-empty">
-                    <div class="hh-empty-title">No pending approvals</div>
-                    You are all caught up.
+                    <div class="hh-empty-title">No requests waiting</div>
+                    There is nothing to review right now.
                 </div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(pendingApprovals)}">
                     <table class="hh-table">
-                        <thead><tr><th>Partnership</th><th>Requested by</th><th>Proposal &amp; reason</th><th>Decision</th></tr></thead>
+                        <thead><tr><th>Partner agreement</th><th>Asked by</th><th>Requested change and reason</th><th>Decision</th></tr></thead>
                         <tbody>
                             <tr th:each="app : ${pendingApprovals}">
                                 <td><a class="fw-medium" th:href="@{/partnerships/{id}(id=${app.changeRequest.partnership.id})}" th:text="${app.changeRequest.partnership.name}">P</a></td>
@@ -41,7 +41,7 @@
                                         </form>
                                         <form th:action="@{/approvals/{id}/decide(id=${app.changeRequest.id})}" method="post">
                                             <input type="hidden" name="approve" value="false">
-                                            <button type="submit" class="btn-hh-danger">Reject</button>
+                                            <button type="submit" class="btn-hh-danger">Decline</button>
                                         </form>
                                     </div>
                                 </td>

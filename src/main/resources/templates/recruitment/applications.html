@@ -12,15 +12,15 @@
             <div class="hh-page-head">
                 <div>
                     <h1 class="hh-page-title" th:text="${job.title}">Job</h1>
-                    <p class="hh-page-sub">Candidates belonging strictly to your business listing</p>
+                    <p class="hh-page-sub">Only people who applied to your business’s job posts appear here.</p>
                 </div>
                 <a class="btn-hh-secondary" th:href="@{/recruitment/manage}">Back to listings</a>
             </div>
             <div class="hh-card-flush">
-                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">No applications received yet.</div>
+                <div th:if="${#lists.isEmpty(applications)}" class="hh-empty">No one has applied for this job yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(applications)}">
                     <table class="hh-table">
-                        <thead><tr><th>Applicant</th><th>Contact</th><th>Exp / License</th><th>Status</th><th>Update</th></tr></thead>
+                        <thead><tr><th>Applicant</th><th>Contact</th><th>Experience / license</th><th>Status</th><th>Update</th></tr></thead>
                         <tbody>
                             <tr th:each="a : ${applications}">
                                 <td>

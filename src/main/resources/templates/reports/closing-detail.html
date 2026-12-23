@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Closing snapshot')}"></head>
+<head th:replace="~{fragments/layout :: head('Saved month-end totals')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('closing')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Closing snapshot')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Saved month-end totals')}"></header>
         <main class="hh-content hh-enter">
             <div class="hh-page-head">
                 <div>
                     <h1 class="hh-page-title" th:text="${closing.periodLabel}">Period</h1>
                     <p class="hh-page-sub mono" th:text="${closing.startDate + ' to ' + closing.endDate + ' · Rule: ' + closing.calculationRuleVersion + ' · Closed by ' + closing.closedBy.fullName}"></p>
                 </div>
-                <a class="btn-hh-secondary" th:href="@{/closing}">All closings</a>
+                <a class="btn-hh-secondary" th:href="@{/closing}">All saved months</a>
             </div>
             <div class="row g-3 mb-4">
-                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Income earned</div><div class="hh-stat-value" th:text="${@money.format(closing.totalIncome)}">0</div></div></div>
-                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Expenses incurred</div><div class="hh-stat-value" th:text="${@money.format(closing.totalExpenses)}">0</div></div></div>
-                <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label">Operating profit</div><div class="hh-stat-value" th:text="${@money.format(closing.operatingProfit)}">0</div></div></div>
+                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Money earned</div><div class="hh-stat-value" th:text="${@money.format(closing.totalIncome)}">0</div></div></div>
+                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Costs recorded</div><div class="hh-stat-value" th:text="${@money.format(closing.totalExpenses)}">0</div></div></div>
+                <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label">Profit after costs</div><div class="hh-stat-value" th:text="${@money.format(closing.operatingProfit)}">0</div></div></div>
             </div>
             <div class="hh-card-flush">
-                <div class="hh-card-head"><h2 class="hh-card-title">Snapshot breakdown</h2></div>
-                <div th:if="${#lists.isEmpty(lines)}" class="hh-empty">No detail lines stored.</div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Saved totals by item</h2></div>
+                <div th:if="${#lists.isEmpty(lines)}" class="hh-empty">No breakdown details saved.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(lines)}">
                     <table class="hh-table">
                         <thead><tr><th>Type</th><th>Label</th><th>Details</th><th class="num-right">Amount</th></tr></thead>

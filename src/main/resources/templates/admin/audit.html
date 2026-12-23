@@ -6,13 +6,13 @@
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('audit')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('System audit log')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('System change history')}"></header>
         <main class="hh-content hh-enter">
-            <h1 class="hh-page-title mb-3">System audit log</h1>
+            <h1 class="hh-page-title mb-3">System change history</h1>
             <div class="hh-card-flush">
                 <div class="hh-table-wrap">
                     <table class="hh-table">
-                        <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Reason</th><th>Values</th></tr></thead>
+                        <thead><tr><th>Time</th><th>Changed by</th><th>Action</th><th>Record</th><th>Reason</th><th>Details</th></tr></thead>
                         <tbody>
                             <tr th:each="ev : ${events}">
                                 <td class="mono small" th:text="${ev.createdAt}">t</td>

@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Income and expenses')}"></head>
+<head th:replace="~{fragments/layout :: head('Money in and out')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('finance')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Income, expenses & cash ledger')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Money in and out')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Income &amp; expenses</h1>
-                    <p class="hh-page-sub">Payer and partner allocation are tracked separately. Expenses are never duplicated.</p>
+                    <h1 class="hh-page-title">Money in &amp; out</h1>
+                    <p class="hh-page-sub">We show who paid separately from how costs are shared. The same cost is counted only once.</p>
                 </div>
             </div>
 
             <div class="row g-3 mb-4">
-                <div class="col-sm-6 col-xl-3"><div class="hh-stat"><div class="hh-stat-label"><span>Income earned</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.incomeEarned())}">₹0.00</div></div></div>
-                <div class="col-sm-6 col-xl-3"><div class="hh-stat"><div class="hh-stat-label"><span>Expenses incurred</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingExpenses())}">₹0.00</div></div></div>
-                <div class="col-sm-6 col-xl-3"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label"><span>Operating profit</span><span class="hh-ledger-tag">OPS</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingProfit())}">₹0.00</div></div></div>
-                <div class="col-sm-6 col-xl-3"><div class="hh-stat hh-stat-pos"><div class="hh-stat-label"><span>Net cash flow</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.netCashFlow())}">₹0.00</div></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="hh-stat"><div class="hh-stat-label"><span>Money earned</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.incomeEarned())}">₹0.00</div></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="hh-stat"><div class="hh-stat-label"><span>Costs recorded</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingExpenses())}">₹0.00</div></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label"><span>Profit after costs</span><span class="hh-ledger-tag">WORK</span></div><div class="hh-stat-value" th:text="${@money.format(summary.operatingProfit())}">₹0.00</div></div></div>
+                <div class="col-sm-6 col-xl-3"><div class="hh-stat hh-stat-pos"><div class="hh-stat-label"><span>Money in minus money out</span><span class="hh-ledger-tag">CASH</span></div><div class="hh-stat-value" th:text="${@money.format(summary.netCashFlow())}">₹0.00</div></div></div>
             </div>
 
             <div class="hh-card mb-4">
-                <h2 class="hh-card-title mb-3">Record operating expense</h2>
+                <h2 class="hh-card-title mb-3">Add a cost</h2>
                 <form th:action="@{/finance/expenses}" method="post">
                     <div class="row g-2">
                         <div class="col-md-2"><label class="form-label">Date</label><input class="form-control" type="date" name="expenseDate" th:value="${today}" required></div>
                         <div class="col-md-2">
-                            <label class="form-label">Category</label>
+                            <label class="form-label">Type of cost</label>
                             <select class="form-select" name="categoryId" required>
                                 <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
                             </select>
@@ -38,27 +38,27 @@
                         <div class="col-md-6"><label class="form-label">Description</label><input class="form-control" name="description" required placeholder="Crew meals, repair parts, or direct bill"></div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Machine (optional)</label>
+                            <label class="form-label">Harvester (optional)</label>
                             <select class="form-select" name="machineId">
                                 <option value="">General</option>
                                 <option th:each="m : ${machines}" th:value="${m.id}" th:text="${m.machineName}"></option>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">Partnership (optional)</label>
+                            <label class="form-label">Partner agreement (optional)</label>
                             <select class="form-select" name="partnershipId">
                                 <option value="">Business only</option>
                                 <option th:each="p : ${partnerships}" th:value="${p.id}" th:text="${p.name}"></option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Allocation</label>
+                            <label class="form-label">How the cost is shared</label>
                             <select class="form-select" name="allocationMode">
                                 <option th:each="am : ${allocationModes}" th:value="${am}" th:text="${am}"></option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Paid by</label>
+                            <label class="form-label">Who paid</label>
                             <select class="form-select" name="payerType">
                                 <option th:each="pt : ${payerTypes}" th:value="${pt}" th:text="${pt}"></option>
                             </select>
@@ -66,32 +66,32 @@
                         <div class="col-md-2">
                             <label class="form-label">Status</label>
                             <select class="form-select" name="paymentStatus">
-                                <option value="PAID">PAID</option>
-                                <option value="UNPAID">UNPAID</option>
+                                <option value="PAID">Paid</option>
+                                <option value="UNPAID">Not paid</option>
                             </select>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Actual payer user (if partner paid)</label>
+                            <label class="form-label">Partner who paid</label>
                             <select class="form-select" name="actualPayerUserId">
                                 <option value="">Business account</option>
                                 <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.fullName + ' (' + u.email + ')'}"></option>
                             </select>
                         </div>
-                        <div class="col-md-4"><label class="form-label">Receipt reference</label><input class="form-control" name="receiptRef"></div>
+                        <div class="col-md-4"><label class="form-label">Receipt or bill number</label><input class="form-control" name="receiptRef"></div>
                         <div class="col-md-4 d-flex align-items-end">
-                            <button type="submit" class="btn-hh-accent w-100 justify-content-center">Record expense</button>
+                            <button type="submit" class="btn-hh-accent w-100 justify-content-center">Add a cost</button>
                         </div>
                     </div>
                 </form>
             </div>
 
             <div class="hh-card-flush mb-4">
-                <div class="hh-card-head"><h2 class="hh-card-title">Operating expenses</h2><span class="hh-ledger-tag">OPS</span></div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Costs</h2><span class="hh-ledger-tag">WORK</span></div>
                 <div th:if="${#lists.isEmpty(expenses)}" class="hh-empty">No expenses recorded yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(expenses)}">
                     <table class="hh-table">
-                        <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Machine</th><th>Payer</th><th>Allocation</th><th class="num-right">Amount</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th>Date</th><th>Type of cost</th><th>Description</th><th>Harvester</th><th>Who paid</th><th>How the cost is shared</th><th class="num-right">Amount</th><th>Status</th><th></th></tr></thead>
                         <tbody>
                             <tr th:each="e : ${expenses}">
                                 <td class="mono small" th:text="${e.expenseDate}">Date</td>
@@ -101,12 +101,12 @@
                                 <td class="small" th:text="${e.payerType.name() == 'PARTNER' and e.actualPayerUser != null ? e.actualPayerUser.fullName : e.payerType.name()}">Biz</td>
                                 <td><span class="hh-ledger-tag" th:text="${e.allocationMode}">MODE</span></td>
                                 <td class="num-right" th:text="${@money.format(e.amount)}">₹0.00</td>
-                                <td><span class="hh-status" th:classappend="${e.paymentStatus.name() == 'PAID'} ? 'hh-status-pos' : 'hh-status-warn'" th:text="${e.paymentStatus}">PAID</span></td>
+                                <td><span class="hh-status" th:classappend="${e.paymentStatus.name() == 'PAID'} ? 'hh-status-pos' : 'hh-status-warn'" th:text="${e.paymentStatus}">Paid</span></td>
                                 <td>
                                     <form th:if="${e.paymentStatus.name() != 'PAID' and e.sourceWageEntry == null}" th:action="@{/finance/expenses/{id}/pay(id=${e.id})}" method="post" class="d-flex gap-1">
                                         <input type="hidden" name="paymentDate" th:value="${today}">
                                         <input type="hidden" name="amount" th:value="${e.unpaidAmount}">
-                                        <button type="submit" class="btn-hh-secondary btn-hh-sm">Mark paid</button>
+                                        <button type="submit" class="btn-hh-secondary btn-hh-sm">Mark as paid</button>
                                     </form>
                                 </td>
                             </tr>
@@ -116,17 +116,17 @@
             </div>
 
             <div class="hh-card-flush">
-                <div class="hh-card-head"><h2 class="hh-card-title">Cash &amp; payment ledger</h2><span class="hh-ledger-tag">CASH</span></div>
-                <div th:if="${#lists.isEmpty(payments)}" class="hh-empty">No cash movements recorded yet.</div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Money received and paid</h2><span class="hh-ledger-tag">CASH</span></div>
+                <div th:if="${#lists.isEmpty(payments)}" class="hh-empty">No payments recorded yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(payments)}">
                     <table class="hh-table">
-                        <thead><tr><th>Date</th><th>Dir</th><th>Type</th><th>Party</th><th>Method</th><th>Notes</th><th class="num-right">Amount</th></tr></thead>
+                        <thead><tr><th>Date</th><th>Money in/out</th><th>Type</th><th>Paid by / paid to</th><th>Method</th><th>Notes</th><th class="num-right">Amount</th></tr></thead>
                         <tbody>
                             <tr th:each="p : ${payments}">
                                 <td class="mono small" th:text="${p.paymentDate}">Date</td>
                                 <td><span class="hh-status" th:classappend="${p.direction.name() == 'IN'} ? 'hh-status-pos' : 'hh-status-neg'" th:text="${p.direction}">IN</span></td>
                                 <td class="small mono" th:text="${p.paymentType}">TYPE</td>
-                                <td class="small" th:text="${p.payerOrPayee ?: '-'}">Party</td>
+                                <td class="small" th:text="${p.payerOrPayee ?: '-'}">Paid by / paid to</td>
                                 <td class="small" th:text="${p.paymentMethod}">CASH</td>
                                 <td class="small text-secondary" th:text="${p.notes ?: '-'}">Notes</td>
                                 <td class="num-right" th:text="${@money.format(p.amount)}">₹0.00</td>

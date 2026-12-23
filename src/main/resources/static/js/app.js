@@ -5,20 +5,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const sidebar = document.getElementById("hhSidebar");
   const backdrop = document.getElementById("hhBackdrop");
 
-  function closeSidebar() {
-    if (sidebar) sidebar.classList.remove("open");
-    if (backdrop) backdrop.classList.remove("open");
+  function setSidebarOpen(isOpen) {
+    if (sidebar) sidebar.classList.toggle("open", isOpen);
+    if (backdrop) backdrop.classList.toggle("open", isOpen);
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    if (backdrop) backdrop.setAttribute("aria-hidden", String(!isOpen));
+    document.body.classList.toggle("hh-nav-open", isOpen);
   }
+
+  function closeSidebar() { setSidebarOpen(false); }
 
   if (toggleBtn && sidebar) {
     toggleBtn.addEventListener("click", function () {
-      sidebar.classList.toggle("open");
-      if (backdrop) backdrop.classList.toggle("open");
+      setSidebarOpen(!sidebar.classList.contains("open"));
+    });
+    sidebar.querySelectorAll("a.hh-nav-link").forEach(function (link) {
+      link.addEventListener("click", closeSidebar);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        closeSidebar();
+        toggleBtn.focus();
+      }
     });
   }
-  if (backdrop) {
-    backdrop.addEventListener("click", closeSidebar);
-  }
+  if (backdrop) backdrop.addEventListener("click", closeSidebar);
 
   // Live preview of work entry charge (server always recalculates authoritatively with BigDecimal)
   const areaInput = document.getElementById("workLandArea");

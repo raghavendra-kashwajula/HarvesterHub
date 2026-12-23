@@ -3,6 +3,7 @@
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17382d">
     <title th:text="${title} + ' — HarvesterHUb'">HarvesterHUb</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +39,7 @@
 
 <!-- Sidebar Fragment -->
 <aside th:fragment="sidebar(activeNav)" class="hh-sidebar" id="hhSidebar">
-    <a class="hh-brand" th:href="@{/}">
+    <a class="hh-brand" th:href="${session.ACTIVE_EXPERIENCE_ROLE == 'ADMIN' ? '/admin/dashboard' : (session.ACTIVE_EXPERIENCE_ROLE == 'PARTNER' ? '/partner/dashboard' : (session.ACTIVE_EXPERIENCE_ROLE == 'DRIVER' ? '/driver/dashboard' : '/owner/dashboard'))}">
         <span class="hh-brand-mark">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 18h16M6 18V8l6-4 6 4v10M9 18v-5h6v5"/></svg>
         </span>
@@ -47,61 +48,61 @@
 
     <!-- Owner / Admin Operations Nav -->
     <div sec:authorize="hasAnyRole('OWNER','ADMIN')">
-        <div class="hh-nav-group-label">Operations</div>
+        <div class="hh-nav-group-label">Work & people</div>
         <a class="hh-nav-link" th:classappend="${activeNav == 'owner-dashboard'} ? 'active'" th:href="@{/owner/dashboard}">
-            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Overview
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Home
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'machines'} ? 'active'" th:href="@{/machines}">
-            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>Machines
+            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>Harvesters
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'work'} ? 'active'" th:href="@{/work}">
             <svg class="hh-nav-icon"><use href="#i-clipboard"/></svg>Daily work
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'farmers'} ? 'active'" th:href="@{/farmers}">
-            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Farmers &amp; receivables
+            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Farmers &amp; money to collect
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'employees'} ? 'active'" th:href="@{/employees}">
             <svg class="hh-nav-icon"><use href="#i-user"/></svg>Drivers &amp; helpers
         </a>
 
-        <div class="hh-nav-group-label">Finance</div>
+        <div class="hh-nav-group-label">Money</div>
         <a class="hh-nav-link" th:classappend="${activeNav == 'finance'} ? 'active'" th:href="@{/finance}">
-            <svg class="hh-nav-icon"><use href="#i-wallet"/></svg>Income &amp; expenses
+            <svg class="hh-nav-icon"><use href="#i-wallet"/></svg>Money in &amp; out
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'fuel'} ? 'active'" th:href="@{/fuel}">
-            <svg class="hh-nav-icon"><use href="#i-droplet"/></svg>Fuel inventory
+            <svg class="hh-nav-icon"><use href="#i-droplet"/></svg>Diesel
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'wages'} ? 'active'" th:href="@{/wages}">
-            <svg class="hh-nav-icon"><use href="#i-rupee"/></svg>Wage ledger
+            <svg class="hh-nav-icon"><use href="#i-rupee"/></svg>Driver &amp; helper pay
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'closing'} ? 'active'" th:href="@{/closing}">
-            <svg class="hh-nav-icon"><use href="#i-lock"/></svg>Monthly closing
+            <svg class="hh-nav-icon"><use href="#i-lock"/></svg>Close the month
         </a>
     </div>
 
     <!-- Partner Nav -->
     <div sec:authorize="hasAnyRole('OWNER','PARTNER','ADMIN')">
-        <div class="hh-nav-group-label">Partnerships</div>
+        <div class="hh-nav-group-label">Partners</div>
         <a sec:authorize="hasRole('PARTNER')" class="hh-nav-link" th:classappend="${activeNav == 'partner-dashboard'} ? 'active'" th:href="@{/partner/dashboard}">
-            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Partner view
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Partner home
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'partnerships'} ? 'active'" th:href="@{/partnerships}">
-            <svg class="hh-nav-icon"><use href="#i-handshake"/></svg>Partnerships
+            <svg class="hh-nav-icon"><use href="#i-handshake"/></svg>Partners
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'vault'} ? 'active'" th:href="@{/vault}">
-            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Partnership Vault
+            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Partner invitations
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'approvals'} ? 'active'" th:href="@{/approvals}">
-            <svg class="hh-nav-icon"><use href="#i-check-circle"/></svg>Approvals
+            <svg class="hh-nav-icon"><use href="#i-check-circle"/></svg>Requests to review
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'settlements'} ? 'active'" th:href="@{/settlements}">
-            <svg class="hh-nav-icon"><use href="#i-scale"/></svg>Settlements
+            <svg class="hh-nav-icon"><use href="#i-scale"/></svg>Partner payments
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'reports'} ? 'active'" th:href="@{/reports}">
             <svg class="hh-nav-icon"><use href="#i-file-text"/></svg>Reports
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'audit'} ? 'active'" th:href="@{/audit}">
-            <svg class="hh-nav-icon"><use href="#i-history"/></svg>Audit history
+            <svg class="hh-nav-icon"><use href="#i-history"/></svg>Change history
         </a>
     </div>
 
@@ -109,10 +110,10 @@
     <div sec:authorize="hasRole('DRIVER') and !hasAnyRole('OWNER','ADMIN')">
         <div class="hh-nav-group-label">Driver</div>
         <a class="hh-nav-link" th:classappend="${activeNav == 'driver-dashboard'} ? 'active'" th:href="@{/driver/dashboard}">
-            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Overview
+            <svg class="hh-nav-icon"><use href="#i-grid"/></svg>Home
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'driver-assignments'} ? 'active'" th:href="@{/driver/assignments}">
-            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>My machines
+            <svg class="hh-nav-icon"><use href="#i-truck"/></svg>My harvesters
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'driver-wages'} ? 'active'" th:href="@{/driver/wages}">
             <svg class="hh-nav-icon"><use href="#i-rupee"/></svg>My wages
@@ -122,23 +123,23 @@
     <!-- Recruitment -->
     <div class="hh-nav-group-label">Recruitment</div>
     <a class="hh-nav-link" th:classappend="${activeNav == 'jobs'} ? 'active'" th:href="@{/recruitment}">
-        <svg class="hh-nav-icon"><use href="#i-briefcase"/></svg>Open jobs
+        <svg class="hh-nav-icon"><use href="#i-briefcase"/></svg>Driver jobs
     </a>
     <a sec:authorize="isAuthenticated()" class="hh-nav-link" th:classappend="${activeNav == 'my-apps'} ? 'active'" th:href="@{/recruitment/my-applications}">
-        <svg class="hh-nav-icon"><use href="#i-clipboard"/></svg>My applications
+        <svg class="hh-nav-icon"><use href="#i-clipboard"/></svg>My job applications
     </a>
     <a sec:authorize="hasAnyRole('OWNER','ADMIN')" class="hh-nav-link" th:classappend="${activeNav == 'manage-jobs'} ? 'active'" th:href="@{/recruitment/manage}">
-        <svg class="hh-nav-icon"><use href="#i-users"/></svg>Manage listings
+        <svg class="hh-nav-icon"><use href="#i-users"/></svg>Manage job posts
     </a>
 
     <!-- Admin Section -->
     <div sec:authorize="hasRole('ADMIN')">
-        <div class="hh-nav-group-label">Administration</div>
+        <div class="hh-nav-group-label">Admin tools</div>
         <a class="hh-nav-link" th:classappend="${activeNav == 'admin-dashboard'} ? 'active'" th:href="@{/admin/dashboard}">
-            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Admin overview
+            <svg class="hh-nav-icon"><use href="#i-shield"/></svg>Admin home
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'admin-users'} ? 'active'" th:href="@{/admin/users}">
-            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Users
+            <svg class="hh-nav-icon"><use href="#i-users"/></svg>Accounts
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'admin-businesses'} ? 'active'" th:href="@{/admin/businesses}">
             <svg class="hh-nav-icon"><use href="#i-briefcase"/></svg>Businesses
@@ -148,7 +149,7 @@
     <!-- Account -->
     <div class="hh-sidebar-footer">
         <a class="hh-nav-link" th:classappend="${activeNav == 'notifications'} ? 'active'" th:href="@{/notifications}">
-            <svg class="hh-nav-icon"><use href="#i-bell"/></svg>Notifications
+            <svg class="hh-nav-icon"><use href="#i-bell"/></svg>Updates
             <span class="hh-nav-count" th:if="${unreadNotifications != null and unreadNotifications > 0}" th:text="${unreadNotifications}">0</span>
         </a>
         <a class="hh-nav-link" th:classappend="${activeNav == 'profile'} ? 'active'" th:href="@{/profile}">
@@ -168,7 +169,7 @@
 <!-- Topbar Fragment -->
 <header th:fragment="topbar(pageContext)" class="hh-topbar">
     <div class="hh-topbar-left">
-        <button type="button" class="hh-mobile-toggle" id="sidebarToggle" aria-label="Toggle menu">
+        <button type="button" class="hh-mobile-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-controls="hhSidebar" aria-expanded="false">
             <svg width="16" height="16"><use href="#i-menu"/></svg>
         </button>
         <span class="hh-topbar-title" th:text="${pageContext}">Dashboard</span>
@@ -196,9 +197,9 @@
     </div>
     <div th:if="${generatedInviteToken}" class="hh-alert hh-alert-info" role="alert">
         <div>
-            <strong>One-time invitation token (copy now, stored only as SHA-256 hash):</strong>
+            <strong>Invitation code (copy it now; you cannot view it again later):</strong>
             <div class="mono mt-1 user-select-all" th:text="${generatedInviteToken}">token</div>
-            <div class="small mt-1">Share this link with the invited partner:
+            <div class="small mt-1">Send this invitation link to the partner:
                 <code th:text="'/vault?token=' + ${generatedInviteToken}">/vault?token=...</code>
             </div>
         </div>
@@ -207,7 +208,7 @@
 
 <!-- Scripts Fragment -->
 <div th:fragment="scripts">
-    <div class="hh-backdrop" id="hhBackdrop"></div>
+    <div class="hh-backdrop" id="hhBackdrop" aria-hidden="true"></div>
     <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
     <script th:src="@{/js/app.js}"></script>
 </div>

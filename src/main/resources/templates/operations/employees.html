@@ -12,9 +12,9 @@
             <div class="hh-page-head">
                 <div>
                     <h1 class="hh-page-title">Drivers &amp; helpers</h1>
-                    <p class="hh-page-sub">Manage crew profiles, licenses, and daily wage defaults</p>
+                    <p class="hh-page-sub">Manage names, driver licences, and usual daily pay</p>
                 </div>
-                <a class="btn-hh-secondary" th:href="@{/wages}">Open wage ledger</a>
+                <a class="btn-hh-secondary" th:href="@{/wages}">View driver and helper pay</a>
             </div>
 
             <div class="hh-card mb-4">
@@ -29,12 +29,12 @@
                             </select>
                         </div>
                         <div class="col-md-2"><label class="form-label">Phone</label><input class="form-control" name="phone"></div>
-                        <div class="col-md-2"><label class="form-label">Default daily wage (₹)</label><input class="form-control mono" type="number" step="0.01" min="0" name="defaultDailyWage" value="500"></div>
-                        <div class="col-md-3"><label class="form-label">Linked login email (optional)</label><input class="form-control" type="email" name="linkEmail" placeholder="driver@example.com"></div>
+                        <div class="col-md-2"><label class="form-label">Daily pay (₹)</label><input class="form-control mono" type="number" step="0.01" min="0" name="defaultDailyWage" value="500"></div>
+                        <div class="col-md-3"><label class="form-label">Login email (optional)</label><input class="form-control" type="email" name="linkEmail" placeholder="driver@example.com"></div>
                         <div class="col-md-3"><label class="form-label">License number</label><input class="form-control" name="licenseNumber"></div>
-                        <div class="col-md-3"><label class="form-label">License expiry</label><input class="form-control" type="date" name="licenseExpiry"></div>
+                        <div class="col-md-3"><label class="form-label">License expiry date</label><input class="form-control" type="date" name="licenseExpiry"></div>
                         <div class="col-md-3"><label class="form-label">Joining date</label><input class="form-control" type="date" name="joiningDate" th:value="${today}"></div>
-                        <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn-hh-accent w-100 justify-content-center">Add employee</button></div>
+                        <div class="col-md-3 d-flex align-items-end"><button type="submit" class="btn-hh-accent w-100 justify-content-center">Add a driver or helper</button></div>
                     </div>
                 </form>
             </div>

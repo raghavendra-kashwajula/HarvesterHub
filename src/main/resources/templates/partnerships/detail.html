@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Partnership detail')}"></head>
+<head th:replace="~{fragments/layout :: head('Partner agreement')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
@@ -11,18 +11,18 @@
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title" th:text="${partnership.name}">Partnership</h1>
+                    <h1 class="hh-page-title" th:text="${partnership.name}">Partner agreement</h1>
                     <p class="hh-page-sub" th:text="'Agreement v' + ${partnership.currentVersionNo} + ' · Status: ' + ${partnership.status} + ' · + balance means business owes partner'"></p>
                 </div>
-                <a class="btn-hh-secondary" th:href="@{/partnerships}">All partnerships</a>
+                <a class="btn-hh-secondary" th:href="@{/partnerships}">All partner agreements</a>
             </div>
 
             <!-- Members & Balances -->
             <div class="hh-card-flush mb-4">
-                <div class="hh-card-head"><h2 class="hh-card-title">Members &amp; settlement balances</h2><span class="hh-ledger-tag">SETTLE</span></div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Partner balances</h2><span class="hh-ledger-tag">PARTNER</span></div>
                 <div class="hh-table-wrap">
                     <table class="hh-table">
-                        <thead><tr><th>Member</th><th>Role</th><th class="num-right">Profit %</th><th class="num-right">Expense %</th><th class="num-right">Paid personally</th><th class="num-right">Allocations</th><th class="num-right">Profit alloc</th><th class="num-right">Balance</th></tr></thead>
+                        <thead><tr><th>Partner</th><th>Role</th><th class="num-right">Profit share (%)</th><th class="num-right">Cost share (%)</th><th class="num-right">Costs paid by partner</th><th class="num-right">Shares</th><th class="num-right">Share of profit</th><th class="num-right">Still to collect</th></tr></thead>
                         <tbody>
                             <tr th:each="st : ${statements}">
                                 <td>
@@ -46,15 +46,15 @@
                 <!-- Invite Partner (Owner only) -->
                 <div class="col-lg-6" th:if="${isBusinessOwner}">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Invite partner (Partnership Vault)</h2>
+                        <h2 class="hh-card-title mb-3">Invite a partner</h2>
                         <form th:action="@{/partnerships/{id}/invite(id=${partnership.id})}" method="post">
                             <div class="row g-2">
                                 <div class="col-12"><label class="form-label">Intended partner email</label><input class="form-control" type="email" name="intendedEmail" required></div>
-                                <div class="col-6"><label class="form-label">Proposed profit %</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="proposedProfitPct" value="50" required></div>
-                                <div class="col-6"><label class="form-label">Proposed expense %</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="proposedExpensePct" value="50" required></div>
+                                <div class="col-6"><label class="form-label">Proposed profit share (%)</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="proposedProfitPct" value="50" required></div>
+                                <div class="col-6"><label class="form-label">Proposed cost share (%)</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="proposedExpensePct" value="50" required></div>
                                 <div class="col-12"><label class="form-label">Terms summary</label><input class="form-control" name="proposedTerms" placeholder="Equal profit and operating expense split"></div>
                             </div>
-                            <button type="submit" class="btn-hh-accent mt-3">Generate Vault invitation</button>
+                            <button type="submit" class="btn-hh-accent mt-3">Create invitation link</button>
                         </form>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                 <!-- Record Partner Contribution / Reimbursement / Distribution -->
                 <div class="col-lg-6" th:if="${isBusinessOwner}">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Record partner cash movement</h2>
+                        <h2 class="hh-card-title mb-3">Record partner payment</h2>
                         <form th:action="@{/partnerships/{id}/movement(id=${partnership.id})}" method="post">
                             <div class="row g-2">
                                 <div class="col-md-6">
@@ -72,11 +72,11 @@
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Movement type</label>
+                                    <label class="form-label">Type of partner payment</label>
                                     <select class="form-select" name="movementType">
-                                        <option value="CONTRIBUTION">Contribution (Cash IN, not income)</option>
-                                        <option value="REIMBURSEMENT_PAID">Reimbursement paid (Cash OUT)</option>
-                                        <option value="DISTRIBUTION_PAID">Profit distribution (Cash OUT, not expense)</option>
+                                        <option value="CONTRIBUTION">Money added by partner (not business income)</option>
+                                        <option value="REIMBURSEMENT_PAID">Money paid back to partner</option>
+                                        <option value="DISTRIBUTION_PAID">Profit paid to partner (not a business cost)</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4"><label class="form-label">Date</label><input class="form-control" type="date" name="entryDate" th:value="${today}" required></div>
@@ -84,7 +84,7 @@
                                 <div class="col-md-4"><label class="form-label">Method</label><select class="form-select" name="paymentMethod"><option value="BANK_TRANSFER">Bank</option><option value="UPI">UPI</option><option value="CASH">Cash</option></select></div>
                                 <div class="col-12"><label class="form-label">Description</label><input class="form-control" name="description"></div>
                             </div>
-                            <button type="submit" class="btn-hh-primary mt-3">Record movement</button>
+                            <button type="submit" class="btn-hh-primary mt-3">Save partner payment</button>
                         </form>
                     </div>
                 </div>
@@ -92,20 +92,20 @@
 
             <!-- Submit Change Request -->
             <div class="hh-card mb-4">
-                <h2 class="hh-card-title mb-3">Submit consequential change request</h2>
-                <p class="small text-secondary mb-3">Requires independent approval from all other active partners. Requesters cannot approve their own requests.</p>
+                <h2 class="hh-card-title mb-3">Ask to change the agreement</h2>
+                <p class="small text-secondary mb-3">All other active partners must approve the change. You cannot approve your own request.</p>
                 <form th:action="@{/partnerships/{id}/change-request(id=${partnership.id})}" method="post">
                     <div class="row g-2">
                         <div class="col-md-3">
-                            <label class="form-label">Change type</label>
+                            <label class="form-label">What needs to change</label>
                             <select class="form-select" name="requestType">
-                                <option value="SETTLEMENT_TERMS">Settlement terms</option>
-                                <option value="PROFIT_SPLIT">Profit-sharing change</option>
-                                <option value="EXPENSE_RULES">Expense-sharing rules</option>
-                                <option value="EXCEPTIONAL_DISTRIBUTION">Exceptional distribution</option>
+                                <option value="SETTLEMENT_TERMS">Partner payment rules</option>
+                                <option value="PROFIT_SPLIT">Change profit shares</option>
+                                <option value="EXPENSE_RULES">Change cost shares</option>
+                                <option value="EXCEPTIONAL_DISTRIBUTION">Special profit payment</option>
                             </select>
                         </div>
-                        <div class="col-md-5"><label class="form-label">Proposed change</label><input class="form-control" name="proposedSummary" required placeholder="Settle diesel reimbursements weekly"></div>
+                        <div class="col-md-5"><label class="form-label">What should change</label><input class="form-control" name="proposedSummary" required placeholder="Settle diesel reimbursements weekly"></div>
                         <div class="col-md-4"><label class="form-label">Reason</label><input class="form-control" name="reason" required></div>
                     </div>
                     <button type="submit" class="btn-hh-secondary mt-3">Submit for approval</button>
@@ -116,7 +116,7 @@
             <div class="row g-3">
                 <div class="col-lg-6">
                     <div class="hh-card-flush">
-                        <div class="hh-card-head"><h2 class="hh-card-title">Agreement version history</h2></div>
+                        <div class="hh-card-head"><h2 class="hh-card-title">Past agreement versions</h2></div>
                         <div class="hh-table-wrap">
                             <table class="hh-table">
                                 <thead><tr><th>Version</th><th>Summary</th><th>Status</th></tr></thead>
@@ -137,7 +137,7 @@
                 <div class="col-lg-6">
                     <div class="hh-card-flush">
                         <div class="hh-card-head"><h2 class="hh-card-title">Change requests</h2></div>
-                        <div th:if="${#lists.isEmpty(changeRequests)}" class="hh-empty">No change requests submitted.</div>
+                        <div th:if="${#lists.isEmpty(changeRequests)}" class="hh-empty">No change requests yet.</div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(changeRequests)}">
                             <table class="hh-table">
                                 <thead><tr><th>ID</th><th>Requested by</th><th>Proposal</th><th>Status</th></tr></thead>

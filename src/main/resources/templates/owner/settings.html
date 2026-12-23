@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Business settings')}"></head>
+<head th:replace="~{fragments/layout :: head('Business details')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('settings')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Business settings')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Business details')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Business settings</h1>
-                    <p class="hh-page-sub">Manage organization profile and financial year configuration</p>
+                    <h1 class="hh-page-title">Business details</h1>
+                    <p class="hh-page-sub">Update your business details and choose when your financial year starts.</p>
                 </div>
             </div>
             <div class="hh-card" style="max-width:720px;">
@@ -43,7 +43,7 @@
                             <input class="form-control" name="contactPhone" th:value="${business.contactPhone}">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Financial year start month</label>
+                            <label class="form-label">Month your financial year starts</label>
                             <select class="form-select" name="financialYearStartMonth">
                                 <option value="4" th:selected="${business.financialYearStartMonth == 4}">April (India FY)</option>
                                 <option value="1" th:selected="${business.financialYearStartMonth == 1}">January</option>
@@ -51,7 +51,7 @@
                         </div>
                     </div>
                     <div class="mt-3 p-3 rounded" style="background:var(--hh-raised);border:1px solid var(--hh-line);">
-                        <div class="small text-secondary">Fuel inventory valuation policy: <strong class="mono">WEIGHTED_AVERAGE</strong> (purchases update stock; consumptions recognize Diesel expense once).</div>
+                        <div class="small text-secondary">How diesel cost is worked out: <strong class="mono">WEIGHTED_AVERAGE</strong> (new purchases update the diesel balance; recorded use is counted as a cost once).</div>
                     </div>
                     <div class="mt-4">
                         <button type="submit" class="btn-hh-primary">Save settings</button>

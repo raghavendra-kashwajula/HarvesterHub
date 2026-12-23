@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{fragments/layout :: head('Open driver jobs')}"></head>
+<head th:replace="~{fragments/layout :: head('Driver jobs')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell" sec:authorize="isAuthenticated()">
@@ -9,8 +9,8 @@
         <header th:replace="~{fragments/layout :: topbar('Driver recruitment')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
-            <h1 class="hh-page-title mb-3">Open driver jobs</h1>
-            <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">No open positions right now.</div>
+            <h1 class="hh-page-title mb-3">Driver jobs</h1>
+            <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">There are no driver jobs open right now.</div>
             <div class="row g-3" th:unless="${#lists.isEmpty(jobs)}">
                 <div class="col-md-6" th:each="j : ${jobs}">
                     <div class="hh-card h-100 d-flex flex-column">
@@ -21,7 +21,7 @@
                         <h2 class="h5 mb-1" style="font-weight:500;" th:text="${j.title}">Title</h2>
                         <div class="small text-secondary mb-2" th:text="${j.business.name + (j.wageRange != null ? ' · ' + j.wageRange : '')}">Biz</div>
                         <p class="small text-secondary mb-3" th:text="${j.description}">Desc</p>
-                        <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View &amp; apply</a>
+                        <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View job and apply</a>
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
     </nav>
     <main class="container py-4" style="max-width:1040px;">
         <h1 class="hh-page-title mb-3">Open combine harvester driver jobs</h1>
-        <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">No open positions listed right now.</div>
+        <div th:if="${#lists.isEmpty(jobs)}" class="hh-card hh-empty">There are no driver jobs listed right now.</div>
         <div class="row g-3" th:unless="${#lists.isEmpty(jobs)}">
             <div class="col-md-6" th:each="j : ${jobs}">
                 <div class="hh-card h-100 d-flex flex-column">
@@ -43,7 +43,7 @@
                     <h2 class="h5 mb-1" style="font-weight:500;" th:text="${j.title}">Title</h2>
                     <div class="small text-secondary mb-2" th:text="${j.business.name + (j.wageRange != null ? ' · ' + j.wageRange : '')}">Biz</div>
                     <p class="small text-secondary mb-3" th:text="${j.description}">Desc</p>
-                    <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View details</a>
+                    <a class="btn-hh-primary btn-hh-sm mt-auto align-self-start" th:href="@{/recruitment/{id}(id=${j.id})}">View job details</a>
                 </div>
             </div>
         </div>

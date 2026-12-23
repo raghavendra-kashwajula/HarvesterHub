@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Machines')}"></head>
+<head th:replace="~{fragments/layout :: head('Harvesters')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('machines')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Machines')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Harvesters')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
@@ -14,7 +14,7 @@
                     <h1 class="hh-page-title">Combine harvesters</h1>
                     <p class="hh-page-sub">Manage fleet status, driver assignments, and partnership links</p>
                 </div>
-                <a class="btn-hh-accent" th:href="@{/machines/new}">Register machine</a>
+                <a class="btn-hh-accent" th:href="@{/machines/new}">Add harvester</a>
             </div>
 
             <form method="get" th:action="@{/machines}" class="hh-card mb-3 d-flex flex-wrap gap-2 align-items-end">
@@ -41,7 +41,7 @@
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(machines)}">
                     <table class="hh-table">
                         <thead>
-                            <tr><th>Machine</th><th>Registration</th><th>Make / Model</th><th>Driver</th><th>Partnership</th><th>Status</th><th></th></tr>
+                            <tr><th>Harvester</th><th>Registration number</th><th>Brand / model</th><th>Driver</th><th>Partner agreement</th><th>Status</th><th></th></tr>
                         </thead>
                         <tbody>
                             <tr th:each="m : ${machines}">

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Farmers and receivables')}"></head>
+<head th:replace="~{fragments/layout :: head('Farmers and money to collect')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('farmers')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Farmers & receivables')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Farmers and money to collect')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Farmers &amp; receivables</h1>
-                    <p class="hh-page-sub">Partial payments reduce existing charges and never create duplicate income</p>
+                    <h1 class="hh-page-title">Farmers &amp; money to collect</h1>
+                    <p class="hh-page-sub">When a customer pays part of a bill, the amount left to collect goes down. The same work is not counted twice.</p>
                 </div>
                 <div class="hh-stat py-2 px-3">
-                    <div class="hh-stat-label mb-0">Total outstanding</div>
+                    <div class="hh-stat-label mb-0">Total money to collect</div>
                     <div class="hh-stat-value" style="font-size:20px;color:var(--hh-accent-ink);" th:text="${@money.format(totalOutstanding)}">₹0.00</div>
                 </div>
             </div>
@@ -23,7 +23,7 @@
             <div class="row g-3 mb-4">
                 <div class="col-lg-5">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Add farmer / customer</h2>
+                        <h2 class="hh-card-title mb-3">Add a farmer or customer</h2>
                         <form th:action="@{/farmers/new}" method="post">
                             <div class="row g-2">
                                 <div class="col-12"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
@@ -37,7 +37,7 @@
                 </div>
                 <div class="col-lg-7">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Record manual charge</h2>
+                        <h2 class="hh-card-title mb-3">Add a customer bill</h2>
                         <form th:action="@{/farmers/charges/new}" method="post">
                             <div class="row g-2">
                                 <div class="col-md-6">
@@ -48,21 +48,21 @@
                                 </div>
                                 <div class="col-md-3"><label class="form-label">Date</label><input class="form-control" type="date" name="chargeDate" th:value="${today}" required></div>
                                 <div class="col-md-3"><label class="form-label">Amount (₹)</label><input class="form-control mono" type="number" step="0.01" min="0.01" name="amount" required></div>
-                                <div class="col-md-8"><label class="form-label">Description</label><input class="form-control" name="description" required placeholder="Harvesting charge"></div>
-                                <div class="col-md-4"><label class="form-label">Due date</label><input class="form-control" type="date" name="dueDate"></div>
+                                <div class="col-md-8"><label class="form-label">What the bill is for</label><input class="form-control" name="description" required placeholder="Harvesting charge"></div>
+                                <div class="col-md-4"><label class="form-label">Last date to pay</label><input class="form-control" type="date" name="dueDate"></div>
                             </div>
-                            <button type="submit" class="btn-hh-secondary mt-3">Add charge</button>
+                            <button type="submit" class="btn-hh-secondary mt-3">Add bill</button>
                         </form>
                     </div>
                 </div>
             </div>
 
             <div class="hh-card-flush mb-4">
-                <div class="hh-card-head"><h2 class="hh-card-title">Receivable charges</h2><span class="hh-ledger-tag">OPS / DUE</span></div>
-                <div th:if="${#lists.isEmpty(charges)}" class="hh-empty">No customer charges recorded yet.</div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Customer bills</h2><span class="hh-ledger-tag">WORK / BILL</span></div>
+                <div th:if="${#lists.isEmpty(charges)}" class="hh-empty">No customer bills to collect yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(charges)}">
                     <table class="hh-table">
-                        <thead><tr><th>Date</th><th>Farmer</th><th>Description</th><th class="num-right">Original</th><th class="num-right">Paid</th><th class="num-right">Balance</th><th>Status</th><th>Collect payment</th></tr></thead>
+                        <thead><tr><th>Date</th><th>Farmer</th><th>What the bill is for</th><th class="num-right">Bill amount</th><th class="num-right">Paid so far</th><th class="num-right">Still to collect</th><th>Status</th><th>Record payment</th></tr></thead>
                         <tbody>
                             <tr th:each="c : ${charges}">
                                 <td class="mono small" th:text="${c.chargeDate}">Date</td>
@@ -86,7 +86,7 @@
                                             <option value="UPI">UPI</option>
                                             <option value="BANK">Bank</option>
                                         </select>
-                                        <button type="submit" class="btn-hh-accent btn-hh-sm">Collect</button>
+                                        <button type="submit" class="btn-hh-accent btn-hh-sm">Record payment</button>
                                     </form>
                                     <span th:if="${c.status.name() == 'PAID'}" class="small text-muted">Settled</span>
                                 </td>
@@ -97,11 +97,11 @@
             </div>
 
             <div class="hh-card-flush">
-                <div class="hh-card-head"><h2 class="hh-card-title">Payment history</h2><span class="hh-ledger-tag">CASH</span></div>
-                <div th:if="${#lists.isEmpty(payments)}" class="hh-empty">No customer payments collected yet.</div>
+                <div class="hh-card-head"><h2 class="hh-card-title">Payments received</h2><span class="hh-ledger-tag">CASH</span></div>
+                <div th:if="${#lists.isEmpty(payments)}" class="hh-empty">No payments received yet.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(payments)}">
                     <table class="hh-table">
-                        <thead><tr><th>Date</th><th>Farmer</th><th>Charge #</th><th>Method</th><th class="num-right">Amount</th></tr></thead>
+                        <thead><tr><th>Date</th><th>Farmer</th><th>Bill #</th><th>Method</th><th class="num-right">Amount</th></tr></thead>
                         <tbody>
                             <tr th:each="p : ${payments}">
                                 <td class="mono small" th:text="${p.paymentDate}">Date</td>

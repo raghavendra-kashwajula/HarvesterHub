@@ -1,41 +1,41 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Partnerships')}"></head>
+<head th:replace="~{fragments/layout :: head('Partner agreements')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('partnerships')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Partnerships')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Partner agreements')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Partnerships</h1>
-                    <p class="hh-page-sub">Separate profit-sharing and expense-sharing agreements with immutable version history</p>
+                    <h1 class="hh-page-title">Partner agreements</h1>
+                    <p class="hh-page-sub">Choose how profits and costs are shared. Past agreements are kept so you can review changes.</p>
                 </div>
-                <a class="btn-hh-secondary" th:href="@{/vault}">Partnership Vault</a>
+                <a class="btn-hh-secondary" th:href="@{/vault}">Partner invitations</a>
             </div>
 
             <div class="hh-card mb-4" th:if="${isOwner}">
-                <h2 class="hh-card-title mb-3">Create partnership agreement</h2>
+                <h2 class="hh-card-title mb-3">Set up partner shares</h2>
                 <form th:action="@{/partnerships/new}" method="post">
                     <div class="row g-2">
-                        <div class="col-md-4"><label class="form-label">Partnership name</label><input class="form-control" name="name" required placeholder="Unit 1 Joint Harvest"></div>
-                        <div class="col-md-2"><label class="form-label">Your profit %</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="leadProfitPct" value="50" required></div>
-                        <div class="col-md-2"><label class="form-label">Your expense %</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="leadExpensePct" value="50" required></div>
-                        <div class="col-md-2"><label class="form-label">Effective date</label><input class="form-control" type="date" name="effectiveDate" th:value="${today}"></div>
+                        <div class="col-md-4"><label class="form-label">Partner agreement name</label><input class="form-control" name="name" required placeholder="Unit 1 Joint Harvest"></div>
+                        <div class="col-md-2"><label class="form-label">Your share of profit (%)</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="leadProfitPct" value="50" required></div>
+                        <div class="col-md-2"><label class="form-label">Your share of costs (%)</label><input class="form-control mono" type="number" step="0.01" min="0" max="100" name="leadExpensePct" value="50" required></div>
+                        <div class="col-md-2"><label class="form-label">Start date</label><input class="form-control" type="date" name="effectiveDate" th:value="${today}"></div>
                         <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn-hh-accent w-100 justify-content-center">Create</button></div>
-                        <div class="col-12"><label class="form-label">Settlement rules note</label><input class="form-control" name="settlementNote" placeholder="Monthly closing; positive balance means business owes partner."></div>
+                        <div class="col-12"><label class="form-label">Notes about partner payments</label><input class="form-control" name="settlementNote" placeholder="Notes about when partner payments should be made."></div>
                     </div>
                 </form>
             </div>
 
             <div class="hh-card-flush">
-                <div th:if="${#lists.isEmpty(partnerships)}" class="hh-empty">No partnerships yet.</div>
+                <div th:if="${#lists.isEmpty(partnerships)}" class="hh-empty">No partner agreements yet. Add one to track shared profits and costs.</div>
                 <div class="hh-table-wrap" th:unless="${#lists.isEmpty(partnerships)}">
                     <table class="hh-table">
-                        <thead><tr><th>Name</th><th>Business</th><th>Version</th><th>Effective</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th>Name</th><th>Business</th><th>Version</th><th>Starts on</th><th>Status</th><th></th></tr></thead>
                         <tbody>
                             <tr th:each="p : ${partnerships}">
                                 <td class="fw-medium" th:text="${p.name}">P</td>
@@ -43,7 +43,7 @@
                                 <td class="mono small" th:text="'v' + ${p.currentVersionNo}">v1</td>
                                 <td class="mono small" th:text="${p.effectiveDate}">Date</td>
                                 <td><span class="hh-status" th:classappend="${p.status.name() == 'ACTIVE'} ? 'hh-status-pos' : 'hh-status-warn'" th:text="${p.status}">PENDING</span></td>
-                                <td class="text-end"><a class="btn-hh-secondary btn-hh-sm" th:href="@{/partnerships/{id}(id=${p.id})}">Open</a></td>
+                                <td class="text-end"><a class="btn-hh-secondary btn-hh-sm" th:href="@{/partnerships/{id}(id=${p.id})}">View agreement</a></td>
                             </tr>
                         </tbody>
                     </table>

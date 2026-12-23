@@ -5,9 +5,9 @@
 <div class="hh-auth-wrap">
     <div class="hh-auth-card text-center">
         <div class="hh-ledger-tag mb-3">404</div>
-        <h1 class="h4 mb-2" style="font-weight:500;">Page not found</h1>
-        <p class="small text-secondary mb-4" th:text="${errorMessage} ?: 'The requested page or record does not exist.'"></p>
-        <a class="btn-hh-primary" th:href="@{/}">Return home</a>
+        <h1 class="h4 mb-2" style="font-weight:500;">We could not find that page</h1>
+        <p class="small text-secondary mb-4" th:text="${errorMessage} ?: 'We could not find that page or record. Check the link and try again.'"></p>
+        <a class="btn-hh-primary" th:href="@{/}">Go to home page</a>
     </div>
 </div>
 </body>

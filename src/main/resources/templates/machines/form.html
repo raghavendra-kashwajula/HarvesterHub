@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Edit machine' : 'Register machine')}"></head>
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Edit harvester details' : 'Add harvester')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('machines')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar(${isEdit} ? 'Edit machine' : 'Register machine')}"></header>
+        <header th:replace="~{fragments/layout :: topbar(${isEdit} ? 'Edit harvester details' : 'Add harvester')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title" th:text="${isEdit} ? 'Edit machine' : 'Register combine harvester'">Register</h1>
+                    <h1 class="hh-page-title" th:text="${isEdit} ? 'Edit harvester details' : 'Add a harvester'">Register</h1>
                 </div>
-                <a class="btn-hh-secondary" th:href="@{/machines}">Back to machines</a>
+                <a class="btn-hh-secondary" th:href="@{/machines}">Back to harvesters</a>
             </div>
 
             <div class="hh-card" style="max-width:780px;">
                 <form th:action="${isEdit} ? @{/machines/{id}/edit(id=${machine.id})} : @{/machines/new}" method="post">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Machine name</label>
+                            <label class="form-label">Harvester name</label>
                             <input class="form-control" name="machineName" th:value="${machine.machineName}" required placeholder="Example: Kartar 4000 Unit 1">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Registration / identifier</label>
+                            <label class="form-label">Registration number or ID</label>
                             <input class="form-control mono" name="registrationNumber" th:value="${machine.registrationNumber}" required placeholder="AP-39-AB-1234">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Make</label>
+                            <label class="form-label">Brand</label>
                             <input class="form-control" name="make" th:value="${machine.make}" placeholder="Kartar, Claas, Preet">
                         </div>
                         <div class="col-md-4">
@@ -50,7 +50,7 @@
                             <input class="form-control mono" type="number" step="0.01" min="0" name="purchasePrice" th:value="${machine.purchasePrice}">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Assigned driver account</label>
+                            <label class="form-label">Assigned driver</label>
                             <select class="form-select" name="assignedDriverId">
                                 <option value="">Unassigned</option>
                                 <option th:each="d : ${drivers}" th:value="${d.id}" th:text="${d.fullName + ' (' + d.email + ')'}"
@@ -58,9 +58,9 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Partnership association</label>
+                            <label class="form-label">Partner agreement (optional)</label>
                             <select class="form-select" name="partnershipId">
-                                <option value="">Sole owned (no partnership)</option>
+                                <option value="">Owned only by this business</option>
                                 <option th:each="p : ${partnerships}" th:value="${p.id}" th:text="${p.name}"
                                         th:selected="${machine.partnership != null and machine.partnership.id == p.id}"></option>
                             </select>
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                     <div class="mt-4 d-flex gap-2">
-                        <button type="submit" class="btn-hh-accent" th:text="${isEdit} ? 'Save changes' : 'Register machine'">Save</button>
+                        <button type="submit" class="btn-hh-accent" th:text="${isEdit} ? 'Save changes' : 'Add harvester'">Save</button>
                         <a class="btn-hh-secondary" th:href="@{/machines}">Cancel</a>
                     </div>
                 </form>

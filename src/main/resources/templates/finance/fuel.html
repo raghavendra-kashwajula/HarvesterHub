@@ -1,40 +1,40 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Fuel inventory')}"></head>
+<head th:replace="~{fragments/layout :: head('Diesel records')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 <div class="hh-shell">
     <aside th:replace="~{fragments/layout :: sidebar('fuel')}"></aside>
     <div class="hh-main">
-        <header th:replace="~{fragments/layout :: topbar('Fuel inventory & consumption')}"></header>
+        <header th:replace="~{fragments/layout :: topbar('Diesel purchases and use')}"></header>
         <main class="hh-content hh-enter">
             <div th:replace="~{fragments/layout :: alerts}"></div>
             <div class="hh-page-head">
                 <div>
-                    <h1 class="hh-page-title">Fuel management</h1>
-                    <p class="hh-page-sub">Weighted-average cost method. Purchases add stock; consumption recognizes Diesel expense once.</p>
+                    <h1 class="hh-page-title">Diesel records</h1>
+                    <p class="hh-page-sub">The average diesel price updates when you buy fuel. Each time you record diesel use, it is counted as a cost once.</p>
                 </div>
             </div>
 
             <div class="row g-3 mb-4">
-                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Closing stock</span><span class="hh-ledger-tag">INV</span></div><div class="hh-stat-value" th:text="${@money.formatLitres(stock.balanceLitres())}">0.00 L</div></div></div>
-                <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label">Estimated stock value</div><div class="hh-stat-value" th:text="${@money.format(stock.balanceValue())}">₹0.00</div></div></div>
-                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Weighted avg / litre</div><div class="hh-stat-value" th:text="${@money.format(stock.avgCostPerLitre())}">₹0.00</div></div></div>
+                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label"><span>Diesel left</span><span class="hh-ledger-tag">STOCK</span></div><div class="hh-stat-value" th:text="${@money.formatLitres(stock.balanceLitres())}">0.00 L</div></div></div>
+                <div class="col-md-4"><div class="hh-stat hh-stat-accent"><div class="hh-stat-label">Value of diesel left</div><div class="hh-stat-value" th:text="${@money.format(stock.balanceValue())}">₹0.00</div></div></div>
+                <div class="col-md-4"><div class="hh-stat"><div class="hh-stat-label">Average price per litre</div><div class="hh-stat-value" th:text="${@money.format(stock.avgCostPerLitre())}">₹0.00</div></div></div>
             </div>
 
             <div class="row g-3 mb-4">
                 <div class="col-lg-6">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Record fuel purchase</h2>
+                        <h2 class="hh-card-title mb-3">Record a diesel purchase</h2>
                         <form th:action="@{/fuel/purchase}" method="post">
                             <div class="row g-2">
                                 <div class="col-md-4"><label class="form-label">Date</label><input class="form-control" type="date" name="purchaseDate" th:value="${today}" required></div>
-                                <div class="col-md-4"><label class="form-label">Litres</label><input class="form-control mono" type="number" step="0.001" min="0.001" name="quantityLitres" required></div>
-                                <div class="col-md-4"><label class="form-label">Total cost (₹)</label><input class="form-control mono" type="number" step="0.01" min="0.01" name="totalCost" required></div>
-                                <div class="col-md-6"><label class="form-label">Supplier</label><input class="form-control" name="supplier" placeholder="IndianOil / HPCL Pump"></div>
-                                <div class="col-md-6"><label class="form-label">Invoice ref</label><input class="form-control" name="invoiceRef"></div>
+                                <div class="col-md-4"><label class="form-label">Litres bought</label><input class="form-control mono" type="number" step="0.001" min="0.001" name="quantityLitres" required></div>
+                                <div class="col-md-4"><label class="form-label">Total amount paid (₹)</label><input class="form-control mono" type="number" step="0.01" min="0.01" name="totalCost" required></div>
+                                <div class="col-md-6"><label class="form-label">Where you bought it</label><input class="form-control" name="supplier" placeholder="IndianOil / HPCL Pump"></div>
+                                <div class="col-md-6"><label class="form-label">Bill number (optional)</label><input class="form-control" name="invoiceRef"></div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Payer</label>
+                                    <label class="form-label">Who paid</label>
                                     <select class="form-select" name="payerType">
                                         <option th:each="pt : ${payerTypes}" th:value="${pt}" th:text="${pt}"></option>
                                     </select>
@@ -42,32 +42,32 @@
                                 <div class="col-md-6">
                                     <label class="form-label">Status</label>
                                     <select class="form-select" name="paymentStatus">
-                                        <option value="PAID">PAID</option>
-                                        <option value="UNPAID">UNPAID</option>
+                                        <option value="PAID">Paid</option>
+                                        <option value="UNPAID">Not paid</option>
                                     </select>
                                 </div>
                             </div>
-                            <button type="submit" class="btn-hh-primary mt-3">Add diesel stock</button>
+                            <button type="submit" class="btn-hh-primary mt-3">Save diesel purchase</button>
                         </form>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
                     <div class="hh-card h-100">
-                        <h2 class="hh-card-title mb-3">Record fuel consumption</h2>
+                        <h2 class="hh-card-title mb-3">Record diesel use</h2>
                         <form th:action="@{/fuel/consume}" method="post">
                             <div class="row g-2">
                                 <div class="col-md-4"><label class="form-label">Date</label><input class="form-control" type="date" name="consumptionDate" th:value="${today}" required></div>
-                                <div class="col-md-4"><label class="form-label">Litres used</label><input class="form-control mono" type="number" step="0.001" min="0.001" name="quantityLitres" required></div>
-                                <div class="col-md-4"><label class="form-label">Hours run</label><input class="form-control mono" type="number" step="0.1" min="0" name="operatingHours"></div>
+                                <div class="col-md-4"><label class="form-label">Diesel used (litres)</label><input class="form-control mono" type="number" step="0.001" min="0.001" name="quantityLitres" required></div>
+                                <div class="col-md-4"><label class="form-label">Hours worked</label><input class="form-control mono" type="number" step="0.1" min="0" name="operatingHours"></div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Machine</label>
+                                    <label class="form-label">Harvester</label>
                                     <select class="form-select" name="machineId" required>
                                         <option th:each="m : ${machines}" th:value="${m.id}" th:text="${m.machineName}"></option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Work entry (optional)</label>
+                                    <label class="form-label">Daily work entry (optional)</label>
                                     <select class="form-select" name="workEntryId">
                                         <option value="">None</option>
                                         <option th:each="w : ${works}" th:value="${w.id}" th:text="'#' + ${w.id} + ' ' + ${w.farmer.name}"></option>
@@ -75,7 +75,7 @@
                                 </div>
                                 <div class="col-12"><label class="form-label">Notes</label><input class="form-control" name="notes"></div>
                             </div>
-                            <button type="submit" class="btn-hh-accent mt-3">Consume &amp; recognize expense</button>
+                            <button type="submit" class="btn-hh-accent mt-3">Save diesel use</button>
                         </form>
                     </div>
                 </div>
@@ -84,11 +84,11 @@
             <div class="row g-3">
                 <div class="col-lg-6">
                     <div class="hh-card-flush">
-                        <div class="hh-card-head"><h2 class="hh-card-title">Purchase history</h2></div>
-                        <div th:if="${#lists.isEmpty(purchases)}" class="hh-empty">No fuel purchases recorded.</div>
+                        <div class="hh-card-head"><h2 class="hh-card-title">Diesel purchase history</h2></div>
+                        <div th:if="${#lists.isEmpty(purchases)}" class="hh-empty">No diesel purchases recorded yet.</div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(purchases)}">
                             <table class="hh-table">
-                                <thead><tr><th>Date</th><th>Supplier</th><th class="num-right">Litres</th><th class="num-right">Rate/L</th><th class="num-right">Total</th></tr></thead>
+                                <thead><tr><th>Date</th><th>Where you bought it</th><th class="num-right">Litres bought</th><th class="num-right">Price per litre</th><th class="num-right">Total</th></tr></thead>
                                 <tbody>
                                     <tr th:each="fp : ${purchases}">
                                         <td class="mono small" th:text="${fp.purchaseDate}">d</td>
@@ -104,11 +104,11 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="hh-card-flush">
-                        <div class="hh-card-head"><h2 class="hh-card-title">Consumption log</h2></div>
-                        <div th:if="${#lists.isEmpty(consumptions)}" class="hh-empty">No fuel consumption recorded.</div>
+                        <div class="hh-card-head"><h2 class="hh-card-title">Diesel use history</h2></div>
+                        <div th:if="${#lists.isEmpty(consumptions)}" class="hh-empty">No diesel use recorded yet.</div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(consumptions)}">
                             <table class="hh-table">
-                                <thead><tr><th>Date</th><th>Machine</th><th class="num-right">Litres</th><th class="num-right">Avg/L</th><th class="num-right">Expense</th></tr></thead>
+                                <thead><tr><th>Date</th><th>Harvester</th><th class="num-right">Diesel used (litres)</th><th class="num-right">Price per litre</th><th class="num-right">Cost</th></tr></thead>
                                 <tbody>
                                     <tr th:each="fc : ${consumptions}">
                                         <td class="mono small" th:text="${fc.consumptionDate}">d</td>

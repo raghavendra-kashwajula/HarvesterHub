@@ -12,9 +12,9 @@
         </a>
 
         <h1 class="h4 mb-1" style="font-weight:500;">Sign in</h1>
-        <p class="small text-secondary mb-4" th:text="${intent != null and !intent.isEmpty()} ? 'Intended workspace: ' + ${intent} + ' (verified by server)' : 'Enter your account credentials'"></p>
+        <p class="small text-secondary mb-4" th:text="${intent != null and !intent.isEmpty()} ? 'Account type: ' + ${intent} + '' : 'Enter your email and password'"></p>
 
-        <div th:if="${param.error}" class="hh-alert hh-alert-error">Invalid email or password.</div>
+        <div th:if="${param.error}" class="hh-alert hh-alert-error">Email or password is incorrect. Check it and try again.</div>
         <div th:if="${param.logout}" class="hh-alert hh-alert-success">You have signed out.</div>
         <div th:replace="~{fragments/layout :: alerts}"></div>
 
@@ -33,7 +33,7 @@
         </form>
 
         <div class="mt-4 pt-3 border-top d-flex justify-content-between small">
-            <a class="text-secondary" th:href="@{/role-select}">Change workspace</a>
+            <a class="text-secondary" th:href="@{/role-select}">Choose account type</a>
             <a th:href="@{/register(intent=${intent != null and !intent.isEmpty() ? intent : 'OWNER'})}">Create account</a>
         </div>
     </div>

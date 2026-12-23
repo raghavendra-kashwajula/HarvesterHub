@@ -13,11 +13,11 @@
             <div class="hh-page-head">
                 <div>
                     <h1 class="hh-page-title" th:text="${periodLabel}">December 2026</h1>
-                    <p class="hh-page-sub">Operating profit, cash flow, and partner balances shown separately</p>
+                    <p class="hh-page-sub">See profit, money received and paid, and partner balances separately.</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn-hh-secondary" th:href="@{/work}">Record work</a>
-                    <a class="btn-hh-accent" th:href="@{/finance}">Record expense</a>
+                    <a class="btn-hh-secondary" th:href="@{/work}">Add daily work</a>
+                    <a class="btn-hh-accent" th:href="@{/finance}">Add a cost</a>
                 </div>
             </div>
 
@@ -25,28 +25,28 @@
             <div class="row g-3 mb-3">
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/reports(preset='today')}">
-                        <div class="hh-stat-label"><span>Today's income</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-label"><span>Money earned today</span><span class="hh-ledger-tag">WORK</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(todaySummary.incomeEarned())}">₹0.00</div>
-                        <div class="hh-stat-note" th:text="'Monthly: ' + ${@money.format(monthSummary.incomeEarned())}">Monthly</div>
+                        <div class="hh-stat-note" th:text="'This month: ' + ${@money.format(monthSummary.incomeEarned())}">This month</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/finance}">
-                        <div class="hh-stat-label"><span>Operating expenses</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-label"><span>Costs</span><span class="hh-ledger-tag">WORK</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.operatingExpenses())}">₹0.00</div>
-                        <div class="hh-stat-note" th:text="'To date · This month: ' + ${@money.format(monthSummary.operatingExpenses())}">To date</div>
+                        <div class="hh-stat-note" th:text="'So far · This month: ' + ${@money.format(monthSummary.operatingExpenses())}">To date</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat hh-stat-accent" th:href="@{/reports(preset='fy')}">
-                        <div class="hh-stat-label"><span>Operating profit</span><span class="hh-ledger-tag">OPS</span></div>
+                        <div class="hh-stat-label"><span>Profit after costs</span><span class="hh-ledger-tag">WORK</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.operatingProfit())}">₹0.00</div>
-                        <div class="hh-stat-note" th:text="'Earned to date: ' + ${@money.format(allTimeSummary.incomeEarned())}">Earned</div>
+                        <div class="hh-stat-note" th:text="'Earned so far: ' + ${@money.format(allTimeSummary.incomeEarned())}">Earned so far</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/machines}">
-                        <div class="hh-stat-label"><span>Machines</span><span class="hh-ledger-tag">FLEET</span></div>
+                        <div class="hh-stat-label"><span>Harvesters</span><span class="hh-ledger-tag">HARVESTERS</span></div>
                         <div class="hh-stat-value" th:text="${totalMachines}">0</div>
                         <div class="hh-stat-note" th:text="${activeMachines} + ' active · ' + ${availableMachines} + ' available · ' + ${workingMachines} + ' working'">Status</div>
                     </a>
@@ -57,30 +57,30 @@
             <div class="row g-3 mb-4">
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat hh-stat-pos" th:href="@{/finance}">
-                        <div class="hh-stat-label"><span>Cash received</span><span class="hh-ledger-tag">CASH</span></div>
+                        <div class="hh-stat-label"><span>Money received</span><span class="hh-ledger-tag">CASH</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.cashInflow())}">₹0.00</div>
-                        <div class="hh-stat-note" th:text="'Net cash flow: ' + ${@money.format(allTimeSummary.netCashFlow())}">Net</div>
+                        <div class="hh-stat-note" th:text="'Money in minus money out: ' + ${@money.format(allTimeSummary.netCashFlow())}">Net</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/finance}">
-                        <div class="hh-stat-label"><span>Cash paid</span><span class="hh-ledger-tag">CASH</span></div>
+                        <div class="hh-stat-label"><span>Money paid out</span><span class="hh-ledger-tag">CASH</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(allTimeSummary.cashOutflow())}">₹0.00</div>
-                        <div class="hh-stat-note">Expenses, fuel purchases, wages</div>
+                        <div class="hh-stat-note">Costs, diesel purchases, and wages</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/farmers}">
-                        <div class="hh-stat-label"><span>Receivables</span><span class="hh-ledger-tag">DUE</span></div>
+                        <div class="hh-stat-label"><span>Money to collect</span><span class="hh-ledger-tag">TO COLLECT</span></div>
                         <div class="hh-stat-value" th:text="${@money.format(outstandingReceivables)}">₹0.00</div>
-                        <div class="hh-stat-note" th:text="'Unpaid wages: ' + ${@money.format(outstandingWages)}">Wages</div>
+                        <div class="hh-stat-note" th:text="'Wages still to pay: ' + ${@money.format(outstandingWages)}">Wages</div>
                     </a>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <a class="hh-stat" th:href="@{/fuel}">
-                        <div class="hh-stat-label"><span>Diesel stock</span><span class="hh-ledger-tag">INV</span></div>
+                        <div class="hh-stat-label"><span>Diesel left</span><span class="hh-ledger-tag">DIESEL</span></div>
                         <div class="hh-stat-value" th:text="${@money.formatLitres(fuelStock.balanceLitres())}">0.00 L</div>
-                        <div class="hh-stat-note" th:text="'Value: ' + ${@money.format(fuelStock.balanceValue())} + ' · Approvals: ' + ${pendingApprovals}">Value</div>
+                        <div class="hh-stat-note" th:text="'Stock value: ' + ${@money.format(fuelStock.balanceValue())} + ' · Requests: ' + ${pendingApprovals}">Value</div>
                     </a>
                 </div>
             </div>
@@ -91,12 +91,12 @@
                     <div class="hh-card h-100">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <div>
-                                <h2 class="hh-card-title">Six-month income and expenses</h2>
-                                <div class="hh-card-meta">Operations ledger (accrual basis, INR)</div>
+                                <h2 class="hh-card-title">Money earned and spent over six months</h2>
+                                <div class="hh-card-meta">Work totals (₹, counted when earned)</div>
                             </div>
                             <div class="d-flex align-items-center gap-3 small text-secondary">
-                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:var(--hh-accent);display:inline-block;"></span>Income</span>
-                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:#d4d4d0;display:inline-block;"></span>Expenses</span>
+                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:var(--hh-accent);display:inline-block;"></span>Money earned</span>
+                                <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;background:#d4d4d0;display:inline-block;"></span>Costs</span>
                             </div>
                         </div>
 
@@ -104,10 +104,10 @@
                             <div class="hh-chart-col" th:each="pt : ${trend}">
                                 <div class="hh-bar-pair">
                                     <div class="hh-bar hh-bar-income"
-                                         th:title="'Income: ' + ${@money.format(pt.income())}"
+                                         th:title="'Money earned: ' + ${@money.format(pt.income())}"
                                          th:style="'height:' + ${pt.income().multiply(T(java.math.BigDecimal).TEN).divide(maxTrendVal, 0, T(java.math.RoundingMode).HALF_UP)} + '%'"></div>
                                     <div class="hh-bar hh-bar-expense"
-                                         th:title="'Expenses: ' + ${@money.format(pt.expenses())}"
+                                         th:title="'Costs: ' + ${@money.format(pt.expenses())}"
                                          th:style="'height:' + ${pt.expenses().multiply(T(java.math.BigDecimal).TEN).divide(maxTrendVal, 0, T(java.math.RoundingMode).HALF_UP)} + '%'"></div>
                                 </div>
                                 <div class="hh-chart-label" th:text="${pt.label()}">Month</div>
@@ -123,18 +123,18 @@
                                 <h2 class="hh-card-title">Partner balances</h2>
                                 <div class="hh-card-meta">+ business owes partner</div>
                             </div>
-                            <a class="small text-secondary" th:href="@{/settlements}">Statements</a>
+                            <a class="small text-secondary" th:href="@{/settlements}">Partner balances</a>
                         </div>
                         <div th:if="${#lists.isEmpty(partnerBalances)}" class="hh-empty">
-                            <div class="hh-empty-title">No active partnerships</div>
-                            Create a partnership to track shared allocations and settlements.
+                            <div class="hh-empty-title">No partners added yet</div>
+                            Add a partner to keep track of shared profits, costs, and payments.
                         </div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(partnerBalances)}">
                             <table class="hh-table">
                                 <thead>
                                     <tr>
                                         <th>Partner</th>
-                                        <th class="num-right">Balance</th>
+                                        <th class="num-right">Still to collect</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -151,8 +151,8 @@
                             </table>
                         </div>
                         <div class="p-3 border-top d-flex justify-content-between align-items-center small">
-                            <span class="text-secondary">Pending approvals: <strong class="mono" th:text="${pendingApprovals}">0</strong></span>
-                            <a th:href="@{/approvals}">Open inbox</a>
+                            <span class="text-secondary">Requests to review: <strong class="mono" th:text="${pendingApprovals}">0</strong></span>
+                            <a th:href="@{/approvals}">Review requests</a>
                         </div>
                     </div>
                 </div>
@@ -163,19 +163,19 @@
                 <div class="col-lg-5">
                     <div class="hh-card-flush h-100">
                         <div class="hh-card-head">
-                            <h2 class="hh-card-title">Machine profitability</h2>
-                            <a class="small text-secondary" th:href="@{/machines}">All machines</a>
+                            <h2 class="hh-card-title">Profit by harvester</h2>
+                            <a class="small text-secondary" th:href="@{/machines}">All harvesters</a>
                         </div>
                         <div th:if="${#lists.isEmpty(machineProfitRows)}" class="hh-empty">
-                            <div class="hh-empty-title">No machines registered</div>
-                            <a class="btn-hh-secondary btn-hh-sm mt-2" th:href="@{/machines/new}">Register harvester</a>
+                            <div class="hh-empty-title">No harvesters added yet</div>
+                            <a class="btn-hh-secondary btn-hh-sm mt-2" th:href="@{/machines/new}">Add a harvester</a>
                         </div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(machineProfitRows)}">
                             <table class="hh-table">
                                 <thead>
                                     <tr>
-                                        <th>Machine</th>
-                                        <th class="num-right">Jobs</th>
+                                        <th>Harvester</th>
+                                        <th class="num-right">Work jobs</th>
                                         <th class="num-right">Profit</th>
                                     </tr>
                                 </thead>
@@ -197,12 +197,12 @@
                 <div class="col-lg-7">
                     <div class="hh-card-flush h-100">
                         <div class="hh-card-head">
-                            <h2 class="hh-card-title">Recent work entries</h2>
+                            <h2 class="hh-card-title">Recent daily work</h2>
                             <a class="small text-secondary" th:href="@{/work}">View all</a>
                         </div>
                         <div th:if="${#lists.isEmpty(recentWorks)}" class="hh-empty">
-                            <div class="hh-empty-title">No field work recorded</div>
-                            Record completed acreage to generate receivables and track profit.
+                            <div class="hh-empty-title">No daily work recorded yet</div>
+                            Add completed work to see how much customers need to pay and how much you earned.
                         </div>
                         <div class="hh-table-wrap" th:unless="${#lists.isEmpty(recentWorks)}">
                             <table class="hh-table">
@@ -211,7 +211,7 @@
                                         <th>Date</th>
                                         <th>Farmer</th>
                                         <th>Work</th>
-                                        <th class="num-right">Charge</th>
+                                        <th class="num-right">Bill amount</th>
                                         <th>Payment</th>
                                     </tr>
                                 </thead>
@@ -224,7 +224,7 @@
                                         <td>
                                             <span class="hh-status"
                                                   th:classappend="${w.paymentStatus.name() == 'PAID'} ? 'hh-status-pos' : (${w.paymentStatus.name() == 'PARTIAL'} ? 'hh-status-warn' : 'hh-status-neg')"
-                                                  th:text="${w.paymentStatus}">UNPAID</span>
+                                                  th:text="${w.paymentStatus}">Not paid</span>
                                         </td>
                                     </tr>
                                 </tbody>

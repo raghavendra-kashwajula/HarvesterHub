@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Agricultural ledger and harvester operations')}"></head>
+<head th:replace="~{fragments/layout :: head('HarvesterHUb — Harvester business management')}"></head>
 <body>
 <svg th:replace="~{fragments/layout :: icons}"></svg>
 
@@ -21,11 +21,11 @@
 <main class="hh-hero">
     <div class="row g-5 align-items-center">
         <div class="col-lg-6">
-            <h1 class="hh-hero-title">Combine harvester accounts, kept exact</h1>
-            <p class="hh-hero-sub">Run machines, daily harvest work, diesel stock, wages, farmer receivables, and partner settlements in one three-ledger workspace built for Indian agricultural businesses.</p>
+            <h1 class="hh-hero-title">Run your harvester business in one place</h1>
+            <p class="hh-hero-sub">Keep track of harvesters, daily work, diesel, wages, money customers owe you, and payments between partners—all in one place.</p>
             <div class="d-flex flex-wrap gap-2">
-                <a class="btn-hh-accent" style="height:44px;padding:0 20px;" th:href="@{/role-select}">Choose your workspace</a>
-                <a class="btn-hh-secondary" style="height:44px;padding:0 20px;" th:href="@{/recruitment}">Browse driver jobs</a>
+                <a class="btn-hh-accent" style="height:44px;padding:0 20px;" th:href="@{/role-select}">Choose your account</a>
+                <a class="btn-hh-secondary" style="height:44px;padding:0 20px;" th:href="@{/recruitment}">Find driver jobs</a>
             </div>
         </div>
 
@@ -33,38 +33,38 @@
             <div class="hh-hero-preview">
                 <div class="hh-card-head" style="background:var(--hh-raised);">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="hh-card-title">Sample daily operating statement</span>
-                        <span class="hh-ledger-tag">OPS</span>
+                        <span class="hh-card-title">Example: one day’s income and costs</span>
+                        <span class="hh-ledger-tag">WORK</span>
                     </div>
-                    <span class="hh-card-meta mono">50:50 partnership</span>
+                    <span class="hh-card-meta mono">Partners split 50:50</span>
                 </div>
                 <div class="p-4">
                     <div class="row g-3 mb-4">
                         <div class="col-4">
-                            <div class="hh-stat-label">Income earned</div>
+                            <div class="hh-stat-label">Money earned</div>
                             <div class="hh-stat-value" style="font-size:20px;">₹20,000.00</div>
                         </div>
                         <div class="col-4">
-                            <div class="hh-stat-label">Expenses</div>
+                            <div class="hh-stat-label">Costs</div>
                             <div class="hh-stat-value" style="font-size:20px;">₹7,000.00</div>
                         </div>
                         <div class="col-4">
-                            <div class="hh-stat-label">Operating profit</div>
+                            <div class="hh-stat-label">Profit after costs</div>
                             <div class="hh-stat-value" style="font-size:20px;color:var(--hh-accent-ink);">₹13,000.00</div>
                         </div>
                     </div>
 
                     <div class="border-top pt-3">
                         <div class="d-flex justify-content-between py-1 small">
-                            <span class="text-secondary">Diesel consumed</span>
+                            <span class="text-secondary">Diesel used</span>
                             <span class="mono">₹5,000.00</span>
                         </div>
                         <div class="d-flex justify-content-between py-1 small">
-                            <span class="text-secondary">Driver wages incurred</span>
+                            <span class="text-secondary">Driver wages</span>
                             <span class="mono">₹1,000.00</span>
                         </div>
                         <div class="d-flex justify-content-between py-1 small">
-                            <span class="text-secondary">Helper wages incurred</span>
+                            <span class="text-secondary">Helper wages</span>
                             <span class="mono">₹500.00</span>
                         </div>
                         <div class="d-flex justify-content-between py-1 small">
@@ -74,7 +74,7 @@
                     </div>
 
                     <div class="border-top mt-3 pt-3 d-flex justify-content-between align-items-center">
-                        <span class="small text-secondary">Profit allocation (not cash distribution)</span>
+                        <span class="small text-secondary">Profit share (not money paid out)</span>
                         <span class="mono small">A: ₹6,500.00 · B: ₹6,500.00</span>
                     </div>
                 </div>
@@ -84,19 +84,19 @@
 
     <div class="row g-4 mt-5 pt-4 border-top">
         <div class="col-md-4">
-            <div class="hh-ledger-tag mb-2">OPS</div>
-            <h2 class="h6 mb-1" style="font-weight:500;">Machine operations ledger</h2>
-            <p class="small text-secondary mb-0">Tracks completed acreage, agreed rates, weighted-average diesel consumption, incurred wages, and operating profit per machine.</p>
+            <div class="hh-ledger-tag mb-2">WORK</div>
+            <h2 class="h6 mb-1" style="font-weight:500;">Harvester work &amp; costs</h2>
+            <p class="small text-secondary mb-0">Keep track of work completed, agreed rates, diesel used, wages, and profit for each harvester.</p>
         </div>
         <div class="col-md-4">
             <div class="hh-ledger-tag mb-2">CASH</div>
-            <h2 class="h6 mb-1" style="font-weight:500;">Cash and payment ledger</h2>
-            <p class="small text-secondary mb-0">Separates partial farmer payments, fuel purchases, wage payouts, and partner capital movements from accrual income and expenses.</p>
+            <h2 class="h6 mb-1" style="font-weight:500;">Money received and paid</h2>
+            <p class="small text-secondary mb-0">Track money received from farmers, money spent on fuel and wages, and money paid to or added by partners.</p>
         </div>
         <div class="col-md-4">
-            <div class="hh-ledger-tag mb-2">SETTLE</div>
-            <h2 class="h6 mb-1" style="font-weight:500;">Partnership Vault and settlements</h2>
-            <p class="small text-secondary mb-0">Binds invitations to the intended partner email, preserves agreement versions, enforces independent approvals, and tracks personal payments.</p>
+            <div class="hh-ledger-tag mb-2">PARTNER</div>
+            <h2 class="h6 mb-1" style="font-weight:500;">Partner agreements &amp; payments</h2>
+            <p class="small text-secondary mb-0">Invite partners by email, agree on how profits and costs are shared, review changes, and keep a record of payments.</p>
         </div>
     </div>
 </main>
@@ -104,7 +104,6 @@
 <footer class="border-top py-4">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary" style="max-width:1200px;">
         <span>HarvesterHUb — Agricultural business management platform</span>
-        <span>Built with Spring Boot 3, Thymeleaf, Bootstrap 5, and MySQL 8</span>
     </div>
 </footer>
 

@@ -12,7 +12,7 @@
         </a>
 
         <h1 class="h4 mb-1" style="font-weight:500;">Create account</h1>
-        <p class="small text-secondary mb-4">Register as an owner, partner, or driver. Administrator accounts cannot be self-registered.</p>
+        <p class="small text-secondary mb-4">Create an account as an owner, partner, or driver. You cannot create an admin account here.</p>
 
         <div th:replace="~{fragments/layout :: alerts}"></div>
 
@@ -47,7 +47,7 @@
                     <input class="form-control" id="password" name="password" type="password" minlength="8" required>
                 </div>
                 <div class="col-6">
-                    <label class="form-label" for="confirmPassword">Confirm</label>
+                    <label class="form-label" for="confirmPassword">Confirm password</label>
                     <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" minlength="8" required>
                 </div>
             </div>
